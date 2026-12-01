@@ -1,0 +1,542 @@
+/* ============================================================
+   LOGIN.CSS — Login Page Specific Styles
+   ============================================================ */
+
+/* ===== AUTH SECTION ===== */
+.auth-section {
+  min-height: calc(100vh - 66px - 280px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 6.5%;
+  background: linear-gradient(135deg, #fff5f8 0%, #fff0f5 100%);
+}
+
+.auth-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  max-width: 1180px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 50px rgba(156, 96, 114, 0.12);
+  overflow: hidden;
+  padding: 50px 55px;
+}
+
+/* ===== LEFT SIDE: FORM ===== */
+.auth-form-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-header {
+  margin-bottom: 30px;
+}
+
+.auth-header h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 32px;
+  color: var(--dark, #18181b);
+  margin-bottom: 6px;
+}
+
+.auth-header p {
+  color: var(--gray, #666);
+  font-size: 14px;
+}
+
+/* ===== USER TYPE SELECTOR ===== */
+.user-type-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.user-type-option {
+  cursor: pointer;
+  position: relative;
+}
+
+.user-type-option input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.user-type-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 12px;
+  border: 2px solid var(--border, #eee);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  background: #fff;
+}
+
+.user-type-card i {
+  font-size: 28px;
+  color: var(--gray, #666);
+  margin-bottom: 6px;
+  transition: color 0.3s ease;
+}
+
+.user-type-card strong {
+  font-size: 14px;
+  color: var(--dark, #18181b);
+}
+
+.user-type-card small {
+  font-size: 10px;
+  color: var(--gray, #666);
+  margin-top: 2px;
+}
+
+.user-type-option input:checked + .user-type-card {
+  border-color: var(--pink, #d92d78);
+  background: var(--light-pink, #fff2f7);
+  box-shadow: 0 0 0 4px rgba(217, 45, 120, 0.08);
+}
+
+.user-type-option input:checked + .user-type-card i {
+  color: var(--pink, #d92d78);
+}
+
+.user-type-option input:focus + .user-type-card {
+  outline: 2px solid var(--pink, #d92d78);
+  outline-offset: 2px;
+}
+
+/* ===== AUTH FORM ===== */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark, #18181b);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-group label i {
+  color: var(--pink, #d92d78);
+  font-size: 14px;
+  width: 18px;
+}
+
+.form-group input {
+  padding: 12px 16px;
+  border: 1.5px solid var(--border, #eee);
+  border-radius: 10px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+  background: #fafafa;
+  width: 100%;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--pink, #d92d78);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(217, 45, 120, 0.06);
+}
+
+.form-group input.error {
+  border-color: #dc3545;
+}
+
+.error-message {
+  font-size: 11px;
+  color: #dc3545;
+  display: none;
+}
+
+.error-message.visible {
+  display: block;
+}
+
+/* Password Toggle */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 48px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--gray, #666);
+  font-size: 16px;
+  padding: 4px;
+}
+
+.toggle-password:hover {
+  color: var(--dark, #18181b);
+}
+
+/* ===== FORM OPTIONS ===== */
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  margin: 4px 0 6px;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--gray, #666);
+}
+
+.remember-me input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--pink, #d92d78);
+  cursor: pointer;
+}
+
+.forgot-password {
+  color: var(--pink, #d92d78);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+/* ===== AUTH BUTTON ===== */
+.auth-btn {
+  padding: 14px;
+  background: var(--pink, #d92d78);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.auth-btn:hover {
+  background: #c52268;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px rgba(217, 45, 120, 0.25);
+}
+
+.auth-btn:active {
+  transform: translateY(0);
+}
+
+.auth-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== AUTH SWITCH ===== */
+.auth-switch {
+  text-align: center;
+  font-size: 13px;
+  color: var(--gray, #666);
+  margin-top: 4px;
+}
+
+.auth-switch a {
+  color: var(--pink, #d92d78);
+  font-weight: 600;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* ===== SOCIAL LOGIN ===== */
+.social-login {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.social-login p {
+  font-size: 12px;
+  color: var(--gray, #666);
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.social-login p::before,
+.social-login p::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 30%;
+  height: 1px;
+  background: var(--border, #eee);
+}
+
+.social-login p::before {
+  left: 0;
+}
+
+.social-login p::after {
+  right: 0;
+}
+
+.social-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.social-btn {
+  padding: 10px;
+  border: 1.5px solid var(--border, #eee);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dark, #18181b);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.social-btn i {
+  font-size: 16px;
+}
+
+.social-btn.google i {
+  color: #ea4335;
+}
+
+.social-btn.facebook i {
+  color: #1877f2;
+}
+
+.social-btn:hover {
+  border-color: var(--pink, #d92d78);
+  background: var(--light-pink, #fff2f7);
+}
+
+/* ===== RIGHT SIDE: ILLUSTRATION ===== */
+.auth-illustration {
+  background: linear-gradient(135deg, #fdf0f5 0%, #fce4ed 100%);
+  border-radius: 16px;
+  padding: 40px 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.illustration-content {
+  text-align: center;
+}
+
+.illustration-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink, #d92d78), #c52268);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.illustration-icon i {
+  font-size: 38px;
+  color: #fff;
+}
+
+.illustration-content h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  color: var(--dark, #18181b);
+  margin-bottom: 8px;
+}
+
+.illustration-content > p {
+  font-size: 13px;
+  color: var(--gray, #666);
+  margin-bottom: 24px;
+}
+
+.illustration-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  text-align: left;
+}
+
+.illustration-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--dark, #18181b);
+}
+
+.illustration-features li i {
+  color: var(--pink, #d92d78);
+  font-size: 16px;
+}
+
+.illustration-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(217, 45, 120, 0.15);
+}
+
+.illustration-stats div {
+  text-align: center;
+}
+
+.illustration-stats strong {
+  display: block;
+  font-size: 20px;
+  color: var(--pink, #d92d78);
+}
+
+.illustration-stats span {
+  font-size: 10px;
+  color: var(--gray, #666);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .auth-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 35px;
+  }
+
+  .auth-illustration {
+    order: -1;
+    padding: 30px;
+  }
+
+  .illustration-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .auth-section {
+    padding: 20px 4%;
+    min-height: auto;
+  }
+
+  .auth-container {
+    padding: 24px 20px;
+    border-radius: 14px;
+  }
+
+  .auth-header h1 {
+    font-size: 26px;
+  }
+
+  .user-type-selector {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .user-type-card {
+    padding: 12px 8px;
+  }
+
+  .user-type-card i {
+    font-size: 22px;
+  }
+
+  .user-type-card strong {
+    font-size: 12px;
+  }
+
+  .user-type-card small {
+    font-size: 9px;
+  }
+
+  .social-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .form-options {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .illustration-content h2 {
+    font-size: 20px;
+  }
+
+  .illustration-features li {
+    font-size: 12px;
+  }
+
+  .illustration-stats {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+
+  .illustration-stats strong {
+    font-size: 16px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 400px) {
+  .user-type-selector {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-container {
+    padding: 18px 14px;
+  }
+
+  .illustration-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}

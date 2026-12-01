@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ===== PRIMARY META ===== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salon Dashboard — PakBeauty360</title>
+  <meta name="description"
+    content="Manage your salon business on PakBeauty360. View bookings, manage services, track revenue, and more." />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- ===== OPEN GRAPH ===== -->
+  <meta property="og:title" content="Salon Dashboard — PakBeauty360" />
+  <meta property="og:description" content="Manage your salon business on PakBeauty360." />
+  <meta property="og:type" content="website" />
+
+  <!-- ===== FAVICON ===== -->
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+
+  <!-- ===== FONTS ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet" />
+
+  <!-- ===== FONT AWESOME ===== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- ===== STYLES ===== -->
+  <link rel="stylesheet" href="/user/style.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+
+</head>
+
+<body>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header class="navbar dashboard-nav" role="banner" aria-label="Main navigation">
+    <a href="/user/index.html" class="brand" aria-label="PakBeauty360 Home">
+      <span class="brand-mark" aria-hidden="true">PB</span>
+      <span class="brand-text">
+        <strong>PakBeauty<span>360</span></strong>
+        <small>Beauty. Discover. Book.</small>
+      </span>
+    </a>
+
+    <nav id="navMenu" role="navigation" aria-label="Primary navigation">
+      <a href="/user/index.html">Home</a>
+      <a href="/user/salons.html">Salons</a>
+      <a href="/user/services.html">Services</a>
+      <a href="/user/offers.html">Offers</a>
+      <a href="/user/blog.html">Blog</a>
+      <a href="/user/for-salons.html">For Salons</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="dashboard-user" id="dashboardUserDropdown">
+        <img src="https://i.pravatar.cc/100?img=12" alt="Salon owner profile" id="profileAvatar" />
+        <span id="profileNameDisplay">Envy Salon</span>
+        <i class="fas fa-chevron-down" id="dropdownArrow"></i>
+        <!-- Dropdown Menu -->
+        <div class="dropdown-menu" id="userDropdownMenu">
+          <a href="#" data-section="profile" class="dropdown-profile-link"><i class="fas fa-user"></i> My Profile</a>
+          <a href="#" data-section="settings" class="dropdown-settings-link"><i class="fas fa-cog"></i> Settings</a>
+          <hr />
+          <a href="/user/login.html" class="dropdown-logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+      <a href="/user/index.html" class="back-to-site-btn" aria-label="Back to Website">
+        <i class="fas fa-arrow-left"></i>
+        <span>Back</span>
+      </a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      ☰
+    </button>
+  </header>
+
+  <!-- ================= DASHBOARD LAYOUT ================= -->
+  <div class="dashboard-wrapper">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="dashboard-sidebar" role="navigation" aria-label="Dashboard navigation">
+      <div class="sidebar-user">
+        <img src="https://i.pravatar.cc/100?img=12" alt="Salon owner" id="sidebarAvatar" />
+        <div>
+          <strong id="sidebarSalonName">Envy Salon & Spa</strong>
+          <span id="sidebarSalonLocation">DHA Phase 6, Lahore</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="active" data-section="overview">
+          <i class="fas fa-chart-pie"></i>
+          <span>Overview</span>
+        </a>
+        <a href="#" data-section="bookings">
+          <i class="fas fa-calendar-check"></i>
+          <span>Bookings</span>
+          <span class="badge" id="bookingBadge">12</span>
+        </a>
+        <a href="#" data-section="services">
+          <i class="fas fa-scissors"></i>
+          <span>Services</span>
+          <span class="badge" id="servicesBadge">6</span>
+        </a>
+        <a href="#" data-section="staff">
+          <i class="fas fa-users"></i>
+          <span>Staff</span>
+          <span class="badge" id="staffBadge">4</span>
+        </a>
+        <a href="#" data-section="offers">
+          <i class="fas fa-tags"></i>
+          <span>Offers</span>
+          <span class="badge" id="offersBadge">2</span>
+        </a>
+        <a href="#" data-section="reviews">
+          <i class="fas fa-star"></i>
+          <span>Reviews</span>
+          <span class="badge" id="reviewsBadge">4</span>
+        </a>
+        <a href="#" data-section="profile">
+          <i class="fas fa-store"></i>
+          <span>Salon Profile</span>
+        </a>
+        <a href="#" data-section="settings">
+          <i class="fas fa-cog"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/user/login.html">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="dashboard-main" id="dashboardMain">
+
+      <!-- ============================================================ -->
+      <!-- SECTION: OVERVIEW -->
+      <!-- ============================================================ -->
+      <section class="dashboard-section active" id="section-overview">
+        <div class="section-header">
+          <h1>Dashboard Overview</h1>
+          <p>Welcome back, <span id="welcomeSalonName">Envy Salon</span>! Here's what's happening today.</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon pink">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="statTotalBookings">24</span>
+              <span class="stat-label">Total Bookings</span>
+            </div>
+            <div class="stat-change positive">
+              <i class="fas fa-arrow-up"></i> 12%
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="statTodayAppointments">8</span>
+              <span class="stat-label">Today's Appointments</span>
+            </div>
+            <div class="stat-change positive">
+              <i class="fas fa-arrow-up"></i> 5%
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon gold">
+              <i class="fas fa-rupee-sign"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="statTotalRevenue">Rs. 1,28,450</span>
+              <span class="stat-label">Total Revenue</span>
+            </div>
+            <div class="stat-change positive">
+              <i class="fas fa-arrow-up"></i> 18%
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon purple">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="statAvgRating">4.8</span>
+              <span class="stat-label">Average Rating</span>
+            </div>
+            <div class="stat-change positive">
+              <i class="fas fa-arrow-up"></i> 0.2
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Bookings -->
+        <div class="recent-section">
+          <div class="section-header-small">
+            <h2>Recent Bookings</h2>
+            <a href="#" data-section="bookings" class="view-all-link">View All</a>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="bookings-table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Service</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody id="recentBookings">
+                <!-- Rendered by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ===== QUICK ACTIONS ===== -->
+        <div class="quick-actions">
+          <h3>Quick Actions</h3>
+          <div class="action-buttons">
+            <button class="action-btn" id="quickNewBooking">
+              <i class="fas fa-plus-circle"></i>
+              New Booking
+            </button>
+            <button class="action-btn" id="quickAddService">
+              <i class="fas fa-plus-circle"></i>
+              Add Service
+            </button>
+            <button class="action-btn" id="quickCreateOffer">
+              <i class="fas fa-percent"></i>
+              Create Offer
+            </button>
+            <button class="action-btn" id="quickAddStaff">
+              <i class="fas fa-user-plus"></i>
+              Add Staff
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION: BOOKINGS -->
+      <!-- ============================================================ -->
+      <section class="dashboard-section" id="section-bookings">
+        <div class="section-header">
+          <div>
+            <h1>Manage Bookings</h1>
+            <p>View and manage all your salon appointments.</p>
+          </div>
+          <button class="primary-btn" id="createBookingBtn">
+            <i class="fas fa-plus"></i> New Booking
+          </button>
+        </div>
+
+        <!-- Booking Filters -->
+        <div class="filter-bar">
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="upcoming">Upcoming</button>
+            <button class="filter-tab" data-filter="today">Today</button>
+            <button class="filter-tab" data-filter="completed">Completed</button>
+            <button class="filter-tab" data-filter="cancelled">Cancelled</button>
+          </div>
+          <div class="filter-search">
+            <input type="text" placeholder="Search bookings..." id="bookingSearch" />
+            <button><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="bookings-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Customer</th>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Advance</th>
+                <th>Remaining</th>
+                <th>Total</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="allBookings">
+              <!-- Rendered by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION: SERVICES -->
+      <!-- ============================================================ -->
+      <section class="dashboard-section" id="section-services">
+        <div class="section-header">
+          <h1>Manage Services</h1>
+          <p>Add, edit, or remove services offered by your salon.</p>
+          <button class="primary-btn" id="addServiceBtn">
+            <i class="fas fa-plus"></i> Add Service
+          </button>
+        </div>
+
+        <div class="services-grid" id="salonServices">
+          <!-- Rendered by JavaScript -->
+        </div>
+
+        <!-- Add Service Modal -->
+        <div class="modal" id="serviceModal">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 id="modalTitle">Add New Service</h3>
+              <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <form id="serviceForm">
+              <div class="form-group">
+                <label for="serviceNameInput">Service Name</label>
+                <input type="text" id="serviceNameInput" list="serviceNameList" placeholder="Type or select a service"
+                  required />
+                <datalist id="serviceNameList">
+                  <!-- Populated by JavaScript -->
+                </datalist>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="servicePriceInput">Price (Rs.)</label>
+                  <input type="number" id="servicePriceInput" placeholder="2500" required />
+                </div>
+                <div class="form-group">
+                  <label for="serviceDurationInput">Duration (min)</label>
+                  <input type="number" id="serviceDurationInput" placeholder="60" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="serviceCategoryInput">Category</label>
+                <select id="serviceCategoryInput">
+                  <option value="hair">Hair</option>
+                  <option value="makeup">Makeup</option>
+                  <option value="nails">Nails</option>
+                  <option value="spa">Spa &amp; Care</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="serviceDescInput">Description</label>
+                <textarea id="serviceDescInput" rows="2" placeholder="Brief description of the service"></textarea>
+              </div>
+              <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="modalCancel">Cancel</button>
+                <button type="submit" class="primary-btn">Save Service</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION: STAFF -->
+      <!-- ============================================================ -->
+      <section class="dashboard-section" id="section-staff">
+        <div class="section-header">
+          <h1>Staff Management</h1>
+          <p>Manage your salon staff members.</p>
+          <button class="primary-btn" id="addStaffBtn">
+            <i class="fas fa-plus"></i> Add Staff
+          </button>
+        </div>
+
+        <div class="staff-grid" id="staffGrid">
+          <!-- Rendered by JavaScript -->
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION: OFFERS -->
+      <!-- ============================================================ -->
+      <section class="dashboard-section" id="section-offers">
+        <div class="section-header">
+          <h1>Offers &amp; Promotions</h1>
+          <p>Create special deals to attract more customers.</p>
+          <button class="primary-btn" id="addOfferBtn">
+            <i class="fas fa-plus"></i> Create Offer
+          </button>
+        </div>
+
+        <div class="offers-grid" id="offersGrid">
+          <!-- Rendered by JavaScript -->
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION: REVIEWS -->
+      <!-- ============================================================ -->
+      <section class="dashboard-section" id="section-reviews">
+        <div class="section-header">
+          <div>
+            <h1>Customer Reviews</h1>
+            <p>Read and respond to customer feedback.</p>
+          </div>
+          <button class="primary-btn" id="viewAllReviewsBtn" style="display:none;">
+            <i class="fas fa-arrow-right"></i> View All Reviews
+          </button>
+        </div>
+
+        <div class="reviews-list" id="reviewsList">
+          <!-- Rendered by JavaScript -->
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION: SALON PROFILE -->
+      <!-- ============================================================ -->
+      <section class="dashboard-section" id="section-profile">
+        <div class="section-header">
+          <h1 id="profileSectionTitle">Envy Salon & Spa</h1>
+          <p>View and manage your salon information.</p>
+        </div>
+
+        <div class="profile-card-wrapper">
+
+          <!-- Profile Display Mode (Locked - Premium View) -->
+          <div class="profile-display-card" id="profileDisplayMode">
+            <!-- Salon Header with Avatar -->
+            <div class="profile-card-header">
+              <div class="profile-avatar-large">
+                <img src="https://i.pravatar.cc/150?img=12" alt="Salon" id="profileAvatarLarge" />
+                <div class="profile-avatar-badge">
+                  <i class="fas fa-check-circle"></i>
+                </div>
+              </div>
+              <div class="profile-card-title">
+                <h2 id="displaySalonName">Envy Salon & Spa</h2>
+                <p id="displayLocation">📍 DHA Phase 6, Lahore</p>
+                <div class="profile-rating-stars">
+                  <span class="stars">★★★★★</span>
+                  <span class="rating-text">4.8 (132 reviews)</span>
+                </div>
+              </div>
+              <button class="edit-profile-btn" id="editProfileBtn">
+                <i class="fas fa-pen"></i> Edit Profile
+              </button>
+            </div>
+
+            <!-- Profile Details Grid -->
+            <div class="profile-details-grid">
+              <div class="profile-detail-item">
+                <span class="detail-icon"><i class="fas fa-phone"></i></span>
+                <div>
+                  <label>Phone Number</label>
+                  <p id="displayPhone">0321 1234567</p>
+                </div>
+              </div>
+              <div class="profile-detail-item">
+                <span class="detail-icon"><i class="fas fa-city"></i></span>
+                <div>
+                  <label>City</label>
+                  <p id="displayCity">Lahore</p>
+                </div>
+              </div>
+              <div class="profile-detail-item">
+                <span class="detail-icon"><i class="fas fa-map-pin"></i></span>
+                <div>
+                  <label>Area</label>
+                  <p id="displayArea">DHA Phase 6</p>
+                </div>
+              </div>
+              <div class="profile-detail-item">
+                <span class="detail-icon"><i class="fas fa-location-dot"></i></span>
+                <div>
+                  <label>Address</label>
+                  <p id="displayAddress">House # 35, Commercial Zone, DHA Phase 6, Lahore</p>
+                </div>
+              </div>
+              <div class="profile-detail-item full-width">
+                <span class="detail-icon"><i class="fas fa-info-circle"></i></span>
+                <div>
+                  <label>About</label>
+                  <p id="displayDescription">Envy Salon & Spa is a premium ladies salon offering world-class hair,
+                    beauty and spa services in a luxurious and comfortable environment.</p>
+                </div>
+              </div>
+              <div class="profile-detail-item">
+                <span class="detail-icon"><i class="fas fa-clock"></i></span>
+                <div>
+                  <label>Opening Time</label>
+                  <p id="displayOpenTime">10:00 AM</p>
+                </div>
+              </div>
+              <div class="profile-detail-item">
+                <span class="detail-icon"><i class="fas fa-clock"></i></span>
+                <div>
+                  <label>Closing Time</label>
+                  <p id="displayCloseTime">10:00 PM</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile Stats -->
+            <div class="profile-stats">
+              <div class="profile-stat">
+                <span class="stat-number">12</span>
+                <span class="stat-label">Services</span>
+              </div>
+              <div class="profile-stat">
+                <span class="stat-number">4</span>
+                <span class="stat-label">Staff</span>
+              </div>
+              <div class="profile-stat">
+                <span class="stat-number">132</span>
+                <span class="stat-label">Reviews</span>
+              </div>
+              <div class="profile-stat">
+                <span class="stat-number">4.8</span>
+                <span class="stat-label">Rating</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Edit Mode (Hidden by default) -->
+          <div class="profile-edit-card" id="profileEditMode" style="display:none;">
+            <h3><i class="fas fa-pen"></i> Edit Salon Information</h3>
+            <form id="salonProfileForm">
+              <div class="form-group">
+                <label for="profileSalonName">Salon Name</label>
+                <input type="text" id="profileSalonName" required />
+              </div>
+              <div class="form-group">
+                <label for="profilePhone">Phone Number</label>
+                <input type="tel" id="profilePhone" />
+              </div>
+              <div class="form-group">
+                <label for="profileCity">City</label>
+                <select id="profileCity">
+                  <option value="lahore">Lahore</option>
+                  <option value="islamabad">Islamabad</option>
+                  <option value="karachi">Karachi</option>
+                  <option value="rawalpindi">Rawalpindi</option>
+                  <option value="multan">Multan</option>
+                  <option value="faisalabad">Faisalabad</option>
+                  <option value="peshawar">Peshawar</option>
+                  <option value="quetta">Quetta</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="profileArea">Area</label>
+                <input type="text" id="profileArea" list="areaList" placeholder="Type or select area" />
+                <datalist id="areaList">
+                  <!-- Populated by JavaScript -->
+                </datalist>
+              </div>
+              <div class="form-group">
+                <label for="profileAddress">Address</label>
+                <input type="text" id="profileAddress" />
+              </div>
+              <div class="form-group">
+                <label for="profileLocation">Location</label>
+                <div class="location-input-group">
+                  <input type="text" id="profileLocation" placeholder="Search or enter location address" />
+                  <button type="button" class="location-pick-btn" id="pickLocationBtn">
+                    <i class="fas fa-map-pin"></i> Pick on Map
+                  </button>
+                </div>
+                <div id="mapContainer"
+                  style="display:none;margin-top:10px;border-radius:10px;overflow:hidden;border:1px solid var(--border,#eee);">
+                  <iframe id="locationMap" width="100%" height="200" frameborder="0" style="border:0;"
+                    allowfullscreen="" loading="lazy"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27206.527746140395!2d74.313706!3d31.445849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3919015b2d0e5d2b%3A0x5c8b8a7c8e8e8e8e!2sDHA%20Phase%206%2C%20Lahore%2C%20Punjab!5e0!3m2!1sen!2s!4v1700000000000">
+                  </iframe>
+                </div>
+                <div class="location-coords" id="locationCoords" style="display:none;margin-top:6px;">
+                  <span id="latDisplay">Lat: 31.4458</span>
+                  <span id="lngDisplay" style="margin-left:12px;">Lng: 74.3137</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="profileDescription">Description</label>
+                <textarea id="profileDescription" rows="3"></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="profileOpenTime">Opening Time</label>
+                  <input type="time" id="profileOpenTime" />
+                </div>
+                <div class="form-group">
+                  <label for="profileCloseTime">Closing Time</label>
+                  <input type="time" id="profileCloseTime" />
+                </div>
+              </div>
+              <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelEditBtn">Cancel</button>
+                <button type="submit" class="primary-btn" id="saveProfileBtn">
+                  <i class="fas fa-save"></i> Save Changes
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </section>
+      <!-- ============================================================ -->
+      <!-- SECTION: SETTINGS -->
+      <!-- ============================================================ -->
+      <section class="dashboard-section" id="section-settings">
+        <div class="section-header">
+          <h1>Settings</h1>
+          <p>Manage your account preferences.</p>
+        </div>
+
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3><i class="fas fa-lock"></i> Change Password</h3>
+            <form id="passwordChangeForm">
+              <div class="form-group">
+                <label for="currentPassword">Current Password</label>
+                <input type="password" id="currentPassword" placeholder="Enter current password" />
+              </div>
+              <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <input type="password" id="newPassword" placeholder="Enter new password" />
+              </div>
+              <div class="form-group">
+                <label for="confirmNewPassword">Confirm New Password</label>
+                <input type="password" id="confirmNewPassword" placeholder="Confirm new password" />
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:4px;">
+                <button type="submit" class="primary-btn">Update Password</button>
+                <a href="/user/forgot-password.html" style="font-size:13px;color:var(--pink,#d92d78);text-decoration:none;font-weight:500;">
+                  <i class="fas fa-key"></i> Forgot Password?
+                </a>
+              </div>
+            </form>
+          </div>
+
+          <div class="settings-card">
+            <h3><i class="fas fa-bell"></i> Notification Preferences</h3>
+            <div class="toggle-group">
+              <label class="toggle-label">
+                <input type="checkbox" checked />
+                <span>New Booking Alerts</span>
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" checked />
+                <span>Customer Review Notifications</span>
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" />
+                <span>Promotional Emails</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-card danger">
+            <h3><i class="fas fa-trash"></i> Danger Zone</h3>
+            <p>Permanently delete your salon listing and all associated data.</p>
+            <button class="danger-btn" id="deleteAccountBtn">Delete Salon Listing</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================= CREATE BOOKING MODAL ================= -->
+  <div class="modal" id="createBookingModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Create New Booking</h3>
+        <button class="modal-close" id="bookingModalClose">&times;</button>
+      </div>
+      <form id="createBookingForm">
+        <div class="form-group">
+          <label for="bookingCustomer">Customer Name *</label>
+          <input type="text" id="bookingCustomer" placeholder="Enter customer name" required />
+        </div>
+        <div class="form-group">
+          <label for="bookingCustomerEmail">Customer Email *</label>
+          <input type="email" id="bookingCustomerEmail" placeholder="customer@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="bookingService">Service *</label>
+          <input type="text" id="bookingService" list="bookingServiceList" placeholder="Type or select a service"
+            required />
+          <datalist id="bookingServiceList">
+            <!-- Populated by JavaScript -->
+          </datalist>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bookingDate">Date *</label>
+            <input type="date" id="bookingDate" required />
+          </div>
+          <div class="form-group">
+            <label for="bookingTime">Time *</label>
+            <select id="bookingTime" required>
+              <option value="09:00 AM">09:00 AM</option>
+              <option value="10:00 AM" selected>10:00 AM</option>
+              <option value="11:00 AM">11:00 AM</option>
+              <option value="12:00 PM">12:00 PM</option>
+              <option value="01:00 PM">01:00 PM</option>
+              <option value="02:00 PM">02:00 PM</option>
+              <option value="03:00 PM">03:00 PM</option>
+              <option value="04:00 PM">04:00 PM</option>
+              <option value="05:00 PM">05:00 PM</option>
+              <option value="06:00 PM">06:00 PM</option>
+              <option value="07:00 PM">07:00 PM</option>
+              <option value="08:00 PM">08:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bookingAdvance">Advance Payment (Rs.)</label>
+            <input type="number" id="bookingAdvance" placeholder="5000" min="0" />
+          </div>
+          <div class="form-group">
+            <label for="bookingRemaining">Remaining Amount (Rs.)</label>
+            <input type="number" id="bookingRemaining" placeholder="20000" min="0" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bookingTotal">Total Amount (Rs.) *</label>
+          <input type="number" id="bookingTotal" placeholder="25000" required />
+        </div>
+        <div class="form-group">
+          <label for="bookingStatus">Status</label>
+          <select id="bookingStatus">
+            <option value="upcoming">Upcoming</option>
+            <option value="today">Today</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="bookingModalCancel">Cancel</button>
+          <button type="submit" class="primary-btn">Create Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= EDIT BOOKING MODAL ================= -->
+  <div class="modal" id="editBookingModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Booking</h3>
+        <button class="modal-close" id="editModalClose">&times;</button>
+      </div>
+      <form id="editBookingForm">
+        <input type="hidden" id="editBookingId" />
+        <div class="form-group">
+          <label for="editCustomer">Customer Name *</label>
+          <input type="text" id="editCustomer" placeholder="Enter customer name" required />
+        </div>
+        <div class="form-group">
+          <label for="editCustomerEmail">Customer Email *</label>
+          <input type="email" id="editCustomerEmail" placeholder="customer@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="editService">Service *</label>
+          <input type="text" id="editService" list="editServiceList" placeholder="Type or select a service" required />
+          <datalist id="editServiceList">
+            <!-- Populated by JavaScript -->
+          </datalist>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editDate">Date *</label>
+            <input type="date" id="editDate" required />
+          </div>
+          <div class="form-group">
+            <label for="editTime">Time *</label>
+            <select id="editTime" required>
+              <option value="09:00 AM">09:00 AM</option>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="11:00 AM">11:00 AM</option>
+              <option value="12:00 PM">12:00 PM</option>
+              <option value="01:00 PM">01:00 PM</option>
+              <option value="02:00 PM">02:00 PM</option>
+              <option value="03:00 PM">03:00 PM</option>
+              <option value="04:00 PM">04:00 PM</option>
+              <option value="05:00 PM">05:00 PM</option>
+              <option value="06:00 PM">06:00 PM</option>
+              <option value="07:00 PM">07:00 PM</option>
+              <option value="08:00 PM">08:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editAdvance">Advance Payment (Rs.)</label>
+            <input type="number" id="editAdvance" placeholder="5000" min="0" />
+          </div>
+          <div class="form-group">
+            <label for="editRemaining">Remaining Amount (Rs.)</label>
+            <input type="number" id="editRemaining" placeholder="20000" min="0" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editTotal">Total Amount (Rs.) *</label>
+          <input type="number" id="editTotal" placeholder="25000" required />
+        </div>
+        <div class="form-group">
+          <label for="editStatus">Status</label>
+          <select id="editStatus">
+            <option value="upcoming">Upcoming</option>
+            <option value="today">Today</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="editModalCancel">Cancel</button>
+          <button type="submit" class="primary-btn">Update Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ADD STAFF MODAL ================= -->
+  <div class="modal" id="addStaffModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="staffModalTitle">Add New Staff</h3>
+        <button class="modal-close" id="staffModalClose">&times;</button>
+      </div>
+      <form id="addStaffForm" enctype="multipart/form-data">
+        <input type="hidden" id="editStaffId" />
+        
+        <!-- Photo Upload -->
+        <div class="form-group staff-photo-group">
+          <label>Staff Photo</label>
+          <div class="staff-photo-upload">
+            <div class="staff-photo-preview" id="staffPhotoPreview">
+              <img id="staffPhotoImg" src="https://i.pravatar.cc/150?img=default" alt="Staff photo" />
+            </div>
+            <div class="staff-photo-actions">
+              <button type="button" class="photo-btn gallery-btn" id="galleryBtn">
+                <i class="fas fa-images"></i> Choose from Gallery
+              </button>
+              <button type="button" class="photo-btn camera-btn" id="cameraBtn">
+                <i class="fas fa-camera"></i> Take Photo
+              </button>
+              <input type="file" id="staffPhotoFile" accept="image/*" style="display:none;" />
+              <input type="file" id="staffPhotoCamera" accept="image/*" capture="environment" style="display:none;" />
+              <button type="button" class="photo-btn remove-photo-btn" id="removePhotoBtn" style="display:none;">
+                <i class="fas fa-times"></i> Remove
+              </button>
+            </div>
+            <small class="photo-hint">Upload a photo or take a picture. Max size: 5MB</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="staffName">Full Name</label>
+          <input type="text" id="staffName" placeholder="Enter staff name" />
+        </div>
+        <div class="form-group">
+          <label for="staffRole">Role</label>
+          <input type="text" id="staffRole" placeholder="e.g. Senior Makeup Artist" />
+        </div>
+        <div class="form-group">
+          <label for="staffPhone">Phone Number</label>
+          <input type="tel" id="staffPhone" placeholder="03XX-XXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label for="staffExperience">Experience (years)</label>
+          <input type="number" id="staffExperience" placeholder="5" min="0" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="staffModalCancel">Cancel</button>
+          <button type="submit" class="primary-btn" id="staffSubmitBtn">Add Staff</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= CREATE OFFER MODAL ================= -->
+  <div class="modal" id="createOfferModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="offerModalTitle">Create New Offer</h3>
+        <button class="modal-close" id="offerModalClose">&times;</button>
+      </div>
+      <form id="createOfferForm">
+        <input type="hidden" id="editOfferId" />
+        <div class="form-group">
+          <label for="offerTitle">Offer Title *</label>
+          <input type="text" id="offerTitle" placeholder="e.g. 20% Off Summer Special" required />
+        </div>
+        <div class="form-group">
+          <label for="offerDescription">Description</label>
+          <textarea id="offerDescription" rows="2" placeholder="Brief description of the offer"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="offerDiscount">Discount (%)</label>
+            <input type="number" id="offerDiscount" placeholder="20" min="0" max="100" />
+          </div>
+          <div class="form-group">
+            <label for="offerCode">Offer Code</label>
+            <input type="text" id="offerCode" placeholder="e.g. SUMMER20" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="offerStartDate">Start Date</label>
+            <input type="date" id="offerStartDate" />
+          </div>
+          <div class="form-group">
+            <label for="offerEndDate">End Date</label>
+            <input type="date" id="offerEndDate" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="offerStartTime">Start Time</label>
+            <input type="time" id="offerStartTime" value="00:00" />
+          </div>
+          <div class="form-group">
+            <label for="offerEndTime">End Time</label>
+            <input type="time" id="offerEndTime" value="23:59" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="offerModalCancel">Cancel</button>
+          <button type="submit" class="primary-btn" id="offerSubmitBtn">Create Offer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= REPLY REVIEW MODAL ================= -->
+  <div class="modal" id="replyReviewModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Reply to Review</h3>
+        <button class="modal-close" id="replyModalClose">&times;</button>
+      </div>
+      <form id="replyReviewForm">
+        <input type="hidden" id="replyReviewId" />
+        <div class="form-group">
+          <label for="replyReviewUser">Replying to</label>
+          <input type="text" id="replyReviewUser" disabled />
+        </div>
+        <div class="form-group">
+          <label for="replyReviewComment">Review</label>
+          <textarea id="replyReviewComment" rows="2" disabled></textarea>
+        </div>
+        <div class="form-group">
+          <label for="replyResponse">Your Response *</label>
+          <textarea id="replyResponse" rows="3" placeholder="Write your response to this review..." required></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="replyModalCancel">Cancel</button>
+          <button type="submit" class="primary-btn">Send Reply</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= TOAST ================= -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="script.js" defer></script>
+  <script src="dashboard.js" defer></script>
+
+</body>
+
+</html>

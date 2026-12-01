@@ -1,0 +1,243 @@
+/* ============================================================
+   BOTTOM-NAV.CSS — Bottom Navigation (Mobile Only)
+   ============================================================ */
+
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-top: 1px solid var(--border, #eee);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+  z-index: 999;
+  padding: 6px 0 env(safe-area-inset-bottom);
+  height: 64px;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--gray, #666);
+  font-size: 10px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  padding: 4px 8px;
+  border-radius: 8px;
+  position: relative;
+  flex: 1;
+  max-width: 80px;
+  min-width: 0;
+}
+
+.bottom-nav-item i {
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+.bottom-nav-item span {
+  font-size: 9px;
+  letter-spacing: 0.2px;
+}
+
+.bottom-nav-item.active {
+  color: var(--pink, #d92d78);
+}
+
+.bottom-nav-item.active i {
+  transform: translateY(-2px);
+}
+
+/* Badge for bookings/offers */
+.bottom-nav-item .nav-badge {
+  position: absolute;
+  top: -2px;
+  right: 4px;
+  background: #dc3545;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 50px;
+  min-width: 16px;
+  text-align: center;
+}
+
+/* Show on mobile */
+@media (max-width: 760px) {
+  .bottom-nav {
+    display: flex;
+  }
+
+  /* Add padding to main content to prevent overlap */
+  .dashboard-main,
+  .hero,
+  .section,
+  .site-footer {
+    padding-bottom: 76px;
+  }
+
+  /* Footer bottom padding adjustment */
+  .site-footer {
+    padding-bottom: 86px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 430px) {
+  .bottom-nav {
+    height: 58px;
+    padding: 4px 0 env(safe-area-inset-bottom);
+  }
+
+  .bottom-nav-item {
+    padding: 2px 4px;
+    max-width: 60px;
+  }
+
+  .bottom-nav-item i {
+    font-size: 18px;
+  }
+
+  .bottom-nav-item span {
+    font-size: 8px;
+  }
+
+  .dashboard-main,
+  .hero,
+  .section,
+  .site-footer {
+    padding-bottom: 68px;
+  }
+
+  .site-footer {
+    padding-bottom: 78px;
+  }
+}/* ============================================================
+   BOTTOM-NAV.CSS — Bottom Navigation (Mobile Only)
+   ============================================================ */
+
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-top: 1px solid var(--border, #eee);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+  z-index: 999;
+  padding: 6px 0 env(safe-area-inset-bottom);
+  height: 64px;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--gray, #666);
+  font-size: 10px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  padding: 4px 8px;
+  border-radius: 8px;
+  position: relative;
+  flex: 1;
+  max-width: 80px;
+  min-width: 0;
+}
+
+.bottom-nav-item i {
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+.bottom-nav-item span {
+  font-size: 9px;
+  letter-spacing: 0.2px;
+}
+
+.bottom-nav-item.active {
+  color: var(--pink, #d92d78);
+}
+
+.bottom-nav-item.active i {
+  transform: translateY(-2px);
+}
+
+/* Badge for bookings/offers */
+.bottom-nav-item .nav-badge {
+  position: absolute;
+  top: -2px;
+  right: 4px;
+  background: #dc3545;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 50px;
+  min-width: 16px;
+  text-align: center;
+}
+
+/* Show on mobile */
+@media (max-width: 760px) {
+  .bottom-nav {
+    display: flex;
+  }
+
+  /* Add padding to main content to prevent overlap */
+  .dashboard-main,
+  .hero,
+  .section,
+  .site-footer {
+    padding-bottom: 76px;
+  }
+
+  /* Footer bottom padding adjustment */
+  .site-footer {
+    padding-bottom: 86px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 430px) {
+  .bottom-nav {
+    height: 58px;
+    padding: 4px 0 env(safe-area-inset-bottom);
+  }
+
+  .bottom-nav-item {
+    padding: 2px 4px;
+    max-width: 60px;
+  }
+
+  .bottom-nav-item i {
+    font-size: 18px;
+  }
+
+  .bottom-nav-item span {
+    font-size: 8px;
+  }
+
+  .dashboard-main,
+  .hero,
+  .section,
+  .site-footer {
+    padding-bottom: 68px;
+  }
+
+  .site-footer {
+    padding-bottom: 78px;
+  }
+}

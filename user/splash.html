@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PakBeauty360 — Splash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "DM Sans", Arial, sans-serif;
+      background: #fdf0f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #fdf0f5 0%, #fce4ed 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      animation: fadeOut 0.8s ease 3.5s forwards;
+    }
+
+    /* Floating Icons Container */
+    .floating-icons {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .float-icon {
+      position: absolute;
+      font-size: 40px;
+      opacity: 0;
+      animation: floatIn 1.8s ease forwards;
+      transition: all 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .float-icon:nth-child(1) { top: 8%; left: 5%; animation-delay: 0.1s; }
+    .float-icon:nth-child(2) { top: 15%; right: 10%; animation-delay: 0.2s; }
+    .float-icon:nth-child(3) { bottom: 25%; left: 8%; animation-delay: 0.3s; }
+    .float-icon:nth-child(4) { bottom: 30%; right: 5%; animation-delay: 0.4s; }
+    .float-icon:nth-child(5) { top: 45%; left: 2%; animation-delay: 0.15s; }
+    .float-icon:nth-child(6) { top: 50%; right: 2%; animation-delay: 0.25s; }
+    .float-icon:nth-child(7) { bottom: 10%; left: 20%; animation-delay: 0.35s; }
+    .float-icon:nth-child(8) { top: 20%; left: 30%; animation-delay: 0.45s; }
+
+    @keyframes floatIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-20deg) translateY(30px);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(1.2) rotate(5deg) translateY(-10px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg) translateY(0);
+      }
+    }
+
+    /* LED Screen */
+    .led-screen {
+      position: relative;
+      width: 280px;
+      height: 480px;
+      background: #0a0a0a;
+      border-radius: 30px;
+      padding: 16px;
+      box-shadow:
+        0 0 30px rgba(217, 45, 120, 0.15),
+        inset 0 0 60px rgba(217, 45, 120, 0.05);
+      border: 2px solid rgba(217, 45, 120, 0.2);
+      z-index: 2;
+      opacity: 0;
+      transform: scale(0.8);
+      animation: screenAppear 0.8s ease 1.8s forwards;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes screenAppear {
+      0% {
+        opacity: 0;
+        transform: scale(0.8) rotate(-5deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    /* Screen Glow Effect */
+    .led-screen::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(217, 45, 120, 0.3), rgba(255, 255, 255, 0.05));
+      z-index: -1;
+      filter: blur(20px);
+      animation: glowPulse 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    /* Screen Content */
+    .screen-content {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, #1a1a1a, #0a0a0a);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated particles on screen */
+    .screen-particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--pink, #d92d78);
+      border-radius: 50%;
+      opacity: 0;
+      animation: particleFloat 3s ease-in-out infinite;
+    }
+
+    .screen-particle:nth-child(1) { top: 20%; left: 15%; animation-delay: 0.2s; }
+    .screen-particle:nth-child(2) { top: 60%; left: 75%; animation-delay: 0.6s; }
+    .screen-particle:nth-child(3) { top: 30%; left: 80%; animation-delay: 1.0s; }
+    .screen-particle:nth-child(4) { top: 70%; left: 20%; animation-delay: 1.4s; }
+    .screen-particle:nth-child(5) { top: 45%; left: 45%; animation-delay: 0.8s; }
+    .screen-particle:nth-child(6) { top: 85%; left: 55%; animation-delay: 1.2s; }
+
+    @keyframes particleFloat {
+      0% { opacity: 0; transform: translateY(20px) scale(0); }
+      50% { opacity: 0.8; transform: translateY(-10px) scale(1.5); }
+      100% { opacity: 0; transform: translateY(-40px) scale(0); }
+    }
+
+    /* LED Logo */
+    .led-logo {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      animation: logoGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes logoGlow {
+      0% { text-shadow: 0 0 20px rgba(217, 45, 120, 0.3); }
+      100% { text-shadow: 0 0 60px rgba(217, 45, 120, 0.6), 0 0 120px rgba(217, 45, 120, 0.2); }
+    }
+
+    .led-logo .brand-mark {
+      display: block;
+      font-size: 64px;
+      font-weight: 700;
+      font-family: Georgia, serif;
+      background: linear-gradient(135deg, #ff6b9d, #d92d78, #c52268);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 2px;
+    }
+
+    .led-logo .brand-mark .highlight {
+      background: linear-gradient(135deg, #ff6b9d, #f3b51b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .led-logo .tagline {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 8px;
+      text-transform: uppercase;
+      animation: textPulse 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes textPulse {
+      0% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+
+    /* Loading Spinner */
+    .loading-spinner {
+      margin-top: 24px;
+      width: 30px;
+      height: 30px;
+      border: 3px solid rgba(217, 45, 120, 0.15);
+      border-top: 3px solid var(--pink, #d92d78);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Fade out animation */
+    @keyframes fadeOut {
+      0% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    /* Brand Name (Screen Glow Text) */
+    .brand-name {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 22px;
+      color: #fff;
+      letter-spacing: 6px;
+      margin-top: 4px;
+      opacity: 0;
+      animation: textReveal 0.8s ease 2.2s forwards;
+    }
+
+    @keyframes textReveal {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 0.8; transform: translateY(0); }
+    }
+
+    /* ===== SPLASH END ===== */
+
+    /* Hidden until splash fades */
+    .main-content-hidden {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .main-content-visible {
+      opacity: 1;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      .led-screen {
+        width: 220px;
+        height: 380px;
+        padding: 12px;
+      }
+
+      .led-logo .brand-mark {
+        font-size: 44px;
+      }
+
+      .float-icon {
+        font-size: 28px;
+      }
+
+      .brand-name {
+        font-size: 17px;
+        letter-spacing: 4px;
+      }
+
+      .led-logo .tagline {
+        font-size: 10px;
+        letter-spacing: 3px;
+      }
+
+      .loading-spinner {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .led-screen {
+        width: 180px;
+        height: 320px;
+        padding: 10px;
+      }
+
+      .led-logo .brand-mark {
+        font-size: 34px;
+      }
+
+      .float-icon {
+        font-size: 20px;
+      }
+
+      .brand-name {
+        font-size: 14px;
+        letter-spacing: 3px;
+      }
+
+      .led-logo .tagline {
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+
+      .loading-spinner {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== SPLASH SCREEN ===== -->
+  <div class="splash-screen" id="splashScreen">
+
+    <!-- Floating Beauty Icons -->
+    <div class="floating-icons">
+      <span class="float-icon">💄</span>
+      <span class="float-icon">👑</span>
+      <span class="float-icon">✂️</span>
+      <span class="float-icon">💅</span>
+      <span class="float-icon">🌸</span>
+      <span class="float-icon">✨</span>
+      <span class="float-icon">🧴</span>
+      <span class="float-icon">💇</span>
+    </div>
+
+    <!-- LED Screen -->
+    <div class="led-screen">
+      <div class="screen-content">
+
+        <!-- Screen Particles -->
+        <span class="screen-particle"></span>
+        <span class="screen-particle"></span>
+        <span class="screen-particle"></span>
+        <span class="screen-particle"></span>
+        <span class="screen-particle"></span>
+        <span class="screen-particle"></span>
+
+        <!-- Logo -->
+        <div class="led-logo">
+          <span class="brand-mark">
+            PB<span class="highlight">360</span>
+          </span>
+          <span class="brand-name">PakBeauty360</span>
+          <span class="tagline">Beauty. Discover. Book.</span>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT (Hidden initially) ===== -->
+  <div id="mainContent" style="display:none;">
+    <!-- Your main website content will be loaded here -->
+  </div>
+
+  <!-- ============================================================
+       SPLASH.JS — Splash Screen Logic
+       ============================================================ -->
+
+  <script>
+    (function() {
+      'use strict';
+
+      // Wait for everything to load
+      window.addEventListener('load', function() {
+
+        const splash = document.getElementById('splashScreen');
+
+        // After 4 seconds (animation completes), hide splash
+        setTimeout(function() {
+
+          // Show main content
+          const mainContent = document.getElementById('mainContent');
+          if (mainContent) {
+            mainContent.style.display = 'block';
+            mainContent.style.opacity = '0';
+            mainContent.style.transition = 'opacity 0.5s ease';
+
+            // Fade in main content
+            requestAnimationFrame(function() {
+              mainContent.style.opacity = '1';
+            });
+          }
+
+          // Hide splash after animation
+          setTimeout(function() {
+            splash.style.display = 'none';
+
+            // Redirect to home page after splash
+            window.location.href = '/user/index.html';
+
+          }, 600);
+
+        }, 3500);
+
+      });
+
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,978 @@
+/* ================= RESET ================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #d92d78;
+  --light-pink: #fff2f7;
+  --soft-pink: #fff5f8;
+  --dark: #18181b;
+  --gray: #666;
+  --border: #eeeeee;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "DM Sans", Arial, sans-serif;
+  color: var(--dark);
+  background: #ffffff;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  height: 66px;
+  display: flex;
+  align-items: center;
+  padding: 0 6.5%;
+  gap: 45px;
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* LOGO */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 245px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ef438b, #c52268);
+  color: white;
+  font-size: 25px;
+  font-weight: bold;
+  font-family: Georgia, serif;
+}
+
+.brand-text strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.brand-text strong span {
+  color: var(--pink);
+}
+
+.brand-text small {
+  display: block;
+  font-size: 8px;
+  color: #555;
+  letter-spacing: 0.3px;
+}
+
+/* NAVIGATION */
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  height: 100%;
+  flex: 1;
+}
+
+.navbar nav a {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.navbar nav a.active {
+  color: var(--pink);
+}
+
+.navbar nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--pink);
+  border-radius: 3px 3px 0 0;
+}
+
+/* NAV ACTIONS */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  white-space: nowrap;
+}
+
+.login-btn {
+  background: transparent;
+  font-weight: 600;
+  padding: 8px 4px;
+}
+
+.signup-btn {
+  background: var(--pink);
+  color: white;
+  padding: 11px 22px;
+  border-radius: 7px;
+  font-weight: 700;
+}
+
+.country-btn {
+  background: transparent;
+  font-size: 13px;
+}
+
+.hamburger {
+  display: none;
+  background: transparent;
+  font-size: 26px;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+  background-image: url('/images/web bridal image.jpeg');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.65);
+  z-index: 1;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 52%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(214, 166, 179, 0.35));
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+  z-index: 1;
+}
+
+.hero-container {
+  width: 87%;
+  max-width: 1180px;
+  margin: auto;
+  padding-top: 53px;
+  position: relative;
+  z-index: 2;
+}
+
+/* HERO TEXT */
+.hero-content h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 42px;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.hero-content h1 span {
+  color: var(--pink);
+}
+
+.hero-content p {
+  margin-top: 16px;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* OFFER CARD */
+.offer-card {
+  position: absolute;
+  right: 5%;
+  top: 139px;
+  width: 151px;
+  padding: 17px 20px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(156, 96, 114, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.offer-card strong {
+  color: var(--pink);
+  font-size: 12px;
+}
+
+.offer-card h3 {
+  font-size: 20px;
+}
+
+.offer-card p {
+  margin: 0;
+  color: #555;
+  font-size: 10px;
+}
+
+.offer-card button {
+  margin-top: 8px;
+  padding: 9px;
+  border-radius: 20px;
+  background: var(--pink);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ================= SEARCH ================= */
+
+.search-box {
+  width: 820px;
+  min-height: 67px;
+  margin-top: 26px;
+  padding: 8px 10px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(185, 140, 154, 0.17);
+  display: flex;
+  align-items: center;
+}
+
+.search-field {
+  min-width: 155px;
+  padding: 0 17px;
+  border-right: 1px solid #eeeeee;
+}
+
+.search-field label {
+  display: flex;
+  gap: 7px;
+  color: var(--pink);
+  font-size: 17px;
+}
+
+.search-field label span {
+  color: #777;
+  font-size: 11px;
+}
+
+.search-field select,
+.search-field input {
+  width: 100%;
+  margin-top: 3px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  color: #333;
+}
+
+.search-btn {
+  margin-left: auto;
+  padding: 12px 22px;
+  background: var(--pink);
+  color: white;
+  border-radius: 7px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* POPULAR SEARCH */
+.popular-searches {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 11px;
+  font-size: 12px;
+}
+
+.popular-searches strong {
+  font-size: 13px;
+}
+
+.popular-searches button {
+  background: transparent;
+  padding: 4px 8px;
+}
+
+.popular-searches button:hover {
+  color: var(--pink);
+}
+
+/* ================= COMMON SECTION ================= */
+
+.section {
+  width: 87%;
+  max-width: 1180px;
+  margin: 30px auto;
+}
+
+.section h2 {
+  font-size: 19px;
+}
+
+/* ================= SALONS ================= */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+}
+
+.section-heading a {
+  color: var(--pink);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.salon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.salon-card {
+  overflow: hidden;
+  background: white;
+  border: 1px solid #eeeeee;
+  border-radius: 9px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: 0.25s;
+}
+
+.salon-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+/* SALON IMAGE */
+.salon-img {
+  height: 124px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.heart {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: white;
+  color: var(--pink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.13);
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SALON INFO */
+.salon-info {
+  padding: 10px 12px;
+}
+
+.salon-info h3 {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.location {
+  color: #777;
+  font-size: 11px;
+}
+
+.rating {
+  color: #777;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.rating b {
+  color: #f1b400;
+}
+
+.tags {
+  color: #555;
+  font-size: 10px;
+  margin: 8px 0;
+}
+
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.profile-btn {
+  background: var(--pink);
+  color: white;
+  padding: 7px 11px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ================= HOW IT WORKS ================= */
+
+.how-it-works {
+  display: flex;
+  min-height: 122px;
+  overflow: hidden;
+  background: var(--soft-pink);
+  border-radius: 13px;
+  margin-top: 30px;
+  margin-bottom: 25px;
+}
+
+.how-title {
+  width: 190px;
+  padding: 22px 20px;
+}
+
+.how-title h2 {
+  font-size: 17px;
+}
+
+.how-title p {
+  color: #555;
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 9px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  flex: 1;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border-left: 1px solid #f0dbe4;
+}
+
+.step > span {
+  width: 57px;
+  height: 57px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: white;
+  color: var(--pink);
+  font-size: 25px;
+}
+
+.step i {
+  position: absolute;
+  top: 28px;
+  left: 64px;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pink);
+  color: white;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.step b {
+  font-size: 13px;
+}
+
+.step p {
+  color: #666;
+  font-size: 10px;
+  line-height: 1.4;
+  margin-top: 6px;
+}
+
+/* ================= TOAST ================= */
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  padding: 13px 18px;
+  background: #222;
+  color: white;
+  border-radius: 8px;
+  font-size: 13px;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: 0.25s;
+  z-index: 200;
+  max-width: 90vw;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   FOOTER (Added to Shared Styles)
+   ============================================================ */
+
+.site-footer {
+  background: #f8f6f7;
+  border-top: 1px solid var(--border);
+  padding: 50px 6.5% 20px;
+  margin-top: 40px;
+}
+
+.footer-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.footer-brand {
+  max-width: 300px;
+}
+
+.footer-brand p {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin: 30px 0 40px;
+}
+
+.footer-links h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: var(--dark);
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 8px;
+}
+
+.footer-links ul li a {
+  font-size: 13px;
+  color: var(--gray);
+  transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+  color: var(--pink);
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.footer-bottom p {
+  font-size: 12px;
+  color: var(--gray);
+}
+
+.social-links {
+  display: flex;
+  gap: 14px;
+}
+
+.social-links a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray);
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #fff;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* Tablet */
+@media (max-width: 1050px) {
+  .navbar {
+    padding: 0 4%;
+    gap: 20px;
+  }
+
+  .brand {
+    min-width: 210px;
+  }
+
+  .navbar nav {
+    gap: 17px;
+  }
+
+  .search-box {
+    width: 75%;
+  }
+
+  .offer-card {
+    right: 2%;
+  }
+
+  .salon-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .navbar {
+    height: 60px;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 33px;
+    height: 33px;
+    font-size: 20px;
+  }
+
+  .brand-text strong {
+    font-size: 20px;
+  }
+
+  .brand-text small {
+    display: none;
+  }
+
+  .navbar nav,
+  .nav-actions {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+    margin-left: auto;
+  }
+
+  .navbar nav.open {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 20px 6%;
+    background: white;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+  }
+
+  .navbar nav.open a {
+    height: auto;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 530px;
+  }
+
+  .hero::after {
+    width: 100%;
+    height: 230px;
+    top: auto;
+    bottom: 0;
+    opacity: 0.2;
+  }
+
+  .hero-container {
+    width: 90%;
+    padding-top: 35px;
+  }
+
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .hero-content p {
+    font-size: 13px;
+  }
+
+  .offer-card {
+    display: none;
+  }
+
+  /* SEARCH */
+  .search-box {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .search-field {
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #eeeeee;
+    border-radius: 7px;
+  }
+
+  .search-btn {
+    width: 100%;
+    margin: 0;
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  .popular-searches {
+    gap: 10px;
+  }
+
+  /* SECTION */
+  .section {
+    width: 90%;
+    margin: 25px auto;
+  }
+
+  /* SALONS */
+  .salon-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* HOW */
+  .how-it-works {
+    display: block;
+  }
+
+  .how-title {
+    width: 100%;
+  }
+
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .step {
+    padding: 15px;
+  }
+
+  .step > span {
+    width: 45px;
+    height: 45px;
+    font-size: 21px;
+  }
+
+  .step i {
+    left: 50px;
+    top: 21px;
+  }
+
+  /* FOOTER */
+  .footer-links {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 430px) {
+  .hero-content h1 {
+    font-size: 28px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .step {
+    border-bottom: 1px solid #f0dbe4;
+  }
+
+  .footer-links {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .footer-brand {
+    max-width: 100%;
+  }
+}
+
+/* ============================================================
+   HIDDEN ADMIN LINK — Footer
+   ============================================================ */
+
+.admin-hidden-link {
+  display: inline-block;
+  font-size: 8px;
+  color: #f8f6f7;
+  text-decoration: none;
+  opacity: 0.2;
+  transition: opacity 0.3s ease, color 0.3s ease;
+  margin-left: 4px;
+  letter-spacing: 0.5px;
+}
+
+.admin-hidden-link:hover {
+  opacity: 1;
+  color: var(--pink, #d92d78);
+}
+
+/* Show on hover of footer bottom */
+.footer-bottom:hover .admin-hidden-link {
+  opacity: 0.6;
+}
+
+.footer-bottom:hover .admin-hidden-link:hover {
+  opacity: 1;
+  color: var(--pink, #d92d78);
+}
+
+/* Keyboard shortcut hint (very subtle) */
+.admin-shortcut-hint {
+  display: inline-block;
+  font-size: 7px;
+  color: #f0f0f0;
+  opacity: 0.15;
+  margin-left: 2px;
+  user-select: none;
+}
+
+.footer-bottom:hover .admin-shortcut-hint {
+  opacity: 0.3;
+}
+
+/* ============================================================
+   IMAGE FIX — Ensure images display on all devices
+   ============================================================ */
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Ensure service images show on mobile */
+.service-card .service-img,
+.offer-card-home .offer-img,
+.blog-image img,
+.salon-card .salon-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 80px;
+  background: var(--light-pink, #fff2f7);
+}
+
+/* Fallback for background images on mobile */
+.salon-card .salon-img {
+  background-size: cover;
+  background-position: center;
+  min-height: 140px;
+}
+
+@media (max-width: 760px) {
+  .salon-card .salon-img {
+    min-height: 120px;
+  }
+  
+  .service-card .service-img {
+    min-height: 100px;
+  }
+  
+  .offer-card-home .offer-img {
+    min-height: 100px;
+  }
+}

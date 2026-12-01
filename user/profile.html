@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="profile.css">
+    
+
+    <title>SheGlow - Envy Salon & Spa</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">
+            <i class="fa-solid fa-person-dress"></i>
+        </div>
+
+        <div>
+            <h2>PakBeauty<span>360</span></h2>
+            <p>Beauty. Discover. Book.</p>
+        </div>
+    </div>
+
+    <div class="search-box">
+        <div class="location">
+            <i class="fa-solid fa-location-dot"></i>
+            Lahore
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+        <input type="text"
+               placeholder="Search for salons, services...">
+
+        <button>
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#">Salons</a>
+        <a href="#">Services</a>
+        <a href="#">Offers</a>
+        <a href="#">Blog</a>
+    </nav>
+
+    <div class="nav-right">
+
+        <button class="favorite-top">
+            <i class="fa-regular fa-heart"></i>
+            Favorites
+        </button>
+
+        <div class="notification">
+            <i class="fa-regular fa-bell"></i>
+            <span>2</span>
+        </div>
+
+        <div class="profile">
+            <img src="https://i.pravatar.cc/100?img=47">
+            <strong>Ayesha</strong>
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+    </div>
+
+    <button class="menu-btn" id="menuBtn">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+</header>
+
+
+<!-- ================= MOBILE MENU ================= -->
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#">Home</a>
+    <a href="#">Salons</a>
+    <a href="#">Services</a>
+    <a href="#">Offers</a>
+    <a href="#">Blog</a>
+</div>
+
+
+<main class="container">
+
+    <!-- Breadcrumb -->
+
+    <div class="breadcrumb">
+        <span>Home</span>
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <span>Salons</span>
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <span>Lahore</span>
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <span>DHA Phase 6</span>
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <strong>Envy Salon & Spa</strong>
+    </div>
+
+
+    <div class="main-grid">
+
+        <!-- ================= LEFT CONTENT ================= -->
+
+        <section class="left-content">
+
+            <!-- Gallery -->
+
+            <div class="gallery">
+
+                <div class="main-photo">
+
+                    <img id="mainImage"
+                         src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80">
+
+                    <div class="top-rated">
+                        <i class="fa-solid fa-star"></i>
+                        Top Rated Salon
+                    </div>
+
+                </div>
+
+                <div class="gallery-bottom">
+
+                    <div class="salon-logo">
+                        <span>Envy</span>
+                        <small>SALON & SPA</small>
+                    </div>
+
+                    <div class="thumb active">
+                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=400&q=80">
+                    </div>
+
+                    <div class="thumb">
+                        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=400&q=80">
+                    </div>
+
+                    <div class="thumb">
+                        <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=400&q=80">
+                    </div>
+
+                    <div class="thumb">
+                        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=400&q=80">
+                    </div>
+
+                    <div class="more-photo">
+                        <span>+18</span>
+                        <small>View All Photos</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Salon Header -->
+
+            <div class="salon-header">
+
+                <div class="rating">
+                    <i class="fa-solid fa-star"></i>
+                    <strong>4.8</strong>
+                    <span>(132 reviews)</span>
+                </div>
+
+                <h1>
+                    Envy Salon & Spa
+                    <i class="fa-solid fa-circle-check verified"></i>
+                </h1>
+
+                <div class="location-row">
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <strong>DHA Phase 6, Lahore, Punjab</strong>
+
+                    <a href="#">View on Map</a>
+                </div>
+
+                <div class="open">
+                    <span></span>
+                    <strong>Open now</strong>
+                    <p>10:00 AM – 10:00 PM</p>
+                </div>
+
+
+                <!-- Action Buttons -->
+
+                <div class="actions">
+
+                    <button onclick="makeCall()">
+                        <div><i class="fa-solid fa-phone"></i></div>
+                        <span>Call</span>
+                    </button>
+
+                    <button onclick="openWhatsApp()">
+                        <div><i class="fa-brands fa-whatsapp"></i></div>
+                        <span>WhatsApp</span>
+                    </button>
+
+                    <button>
+                        <div><i class="fa-solid fa-diamond-turn-right"></i></div>
+                        <span>Directions</span>
+                    </button>
+
+                    <button onclick="shareSalon()">
+                        <div><i class="fa-solid fa-share-nodes"></i></div>
+                        <span>Share</span>
+                    </button>
+
+                    <button onclick="saveSalon(this)">
+                        <div>
+                            <i class="fa-regular fa-bookmark"></i>
+                        </div>
+                        <span>Save</span>
+                    </button>
+
+                </div>
+
+
+                <p class="description">
+                    Envy Salon & Spa is a premium ladies salon offering
+                    world-class hair, beauty and spa services in a luxurious
+                    and comfortable environment.
+                </p>
+
+
+                <!-- Stats -->
+
+                <div class="stats">
+
+                    <div>
+                        <strong>8+</strong>
+                        <span>Years in Business</span>
+                    </div>
+
+                    <div>
+                        <strong>25+</strong>
+                        <span>Professionals</span>
+                    </div>
+
+                    <div>
+                        <strong>12K+</strong>
+                        <span>Happy Clients</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Tabs -->
+
+            <div class="tabs">
+
+                <button class="tab active" data-tab="overview">
+                    Overview
+                </button>
+
+                <button class="tab" data-tab="services">
+                    Services & Prices
+                </button>
+
+                <button class="tab" data-tab="reviews">
+                    Reviews (132)
+                </button>
+
+                <button class="tab">
+                    Gallery
+                </button>
+
+                <button class="tab">
+                    Staff
+                </button>
+
+                <button class="tab">
+                    Offers
+                </button>
+
+                <button class="tab">
+                    Location
+                </button>
+
+            </div>
+
+
+            <!-- ================= OVERVIEW ================= -->
+
+            <div class="content-card tab-content" id="overview">
+
+                <h2>About Envy Salon & Spa</h2>
+
+                <p>
+                    At Envy Salon & Spa, we believe every woman deserves to
+                    look and feel her best. Our experienced professionals use
+                    high-quality products and the latest techniques to deliver
+                    exceptional results.
+                </p>
+
+
+                <div class="features">
+
+                    <span>
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        Premium Products
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-gem"></i>
+                        Hygienic Environment
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-user-check"></i>
+                        Trained Professionals
+                    </span>
+
+                    <span>
+                        <i class="fa-regular fa-heart"></i>
+                        Customer Satisfaction
+                    </span>
+
+                </div>
+
+
+                <div class="section-title">
+
+                    <h2>Top Services</h2>
+
+                    <a href="#">View All Services</a>
+
+                </div>
+
+
+                <div class="services">
+
+                    <div class="service-card">
+
+                        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=500&q=80">
+
+                        <div>
+                            <h3>Haircut & Styling</h3>
+                            <p>Rs. 1,500 – 2,500</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="service-card">
+
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=500&q=80">
+
+                        <div>
+                            <h3>Hair Color</h3>
+                            <p>Rs. 4,000 – 12,000</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="service-card">
+
+                        <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=500&q=80">
+
+                        <div>
+                            <h3>Bridal Makeup</h3>
+                            <p>Rs. 25,000 – 60,000</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="service-card">
+
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&q=80">
+
+                        <div>
+                            <h3>Facial</h3>
+                            <p>Rs. 2,500 – 6,000</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="service-card">
+
+                        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=500&q=80">
+
+                        <div>
+                            <h3>Manicure</h3>
+                            <p>Rs. 800 – 1,500</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= REVIEWS ================= -->
+
+            <div class="reviews-card">
+
+                <h2>Customer Reviews</h2>
+
+                <div class="review-layout">
+
+                    <div class="review-score">
+
+                        <strong>4.8 ⭐</strong>
+
+                        <span>(132 reviews)</span>
+
+                    </div>
+
+
+                    <div class="rating-bars">
+
+                        <div>
+                            <span>5 ⭐</span>
+                            <div class="bar">
+                                <i style="width: 85%"></i>
+                            </div>
+                            <small>98</small>
+                        </div>
+
+                        <div>
+                            <span>4 ⭐</span>
+                            <div class="bar">
+                                <i style="width: 45%"></i>
+                            </div>
+                            <small>24</small>
+                        </div>
+
+                        <div>
+                            <span>3 ⭐</span>
+                            <div class="bar">
+                                <i style="width: 20%"></i>
+                            </div>
+                            <small>7</small>
+                        </div>
+
+                        <div>
+                            <span>2 ⭐</span>
+                            <div class="bar">
+                                <i style="width: 8%"></i>
+                            </div>
+                            <small>2</small>
+                        </div>
+
+                        <div>
+                            <span>1 ⭐</span>
+                            <div class="bar">
+                                <i style="width: 4%"></i>
+                            </div>
+                            <small>1</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="customer-review">
+
+                        <div class="review-user">
+
+                            <img src="https://i.pravatar.cc/100?img=47">
+
+                            <div>
+                                <strong>Ayesha Malik</strong>
+                                <span>✓ Verified Customer</span>
+                            </div>
+
+                        </div>
+
+                        <div class="stars">
+                            ★★★★★
+                        </div>
+
+                        <p>
+                            Excellent service! The staff is very professional
+                            and the environment is so relaxing.
+                            Highly recommended!
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RIGHT SIDEBAR ================= -->
+
+        <aside class="sidebar">
+
+            <!-- Appointment -->
+
+            <div class="appointment">
+
+                <h2>Book Appointment</h2>
+
+                <select id="serviceSelect">
+                    <option value="">Select Service</option>
+                    <option>Haircut & Styling</option>
+                    <option>Hair Color</option>
+                    <option>Bridal Makeup</option>
+                    <option>Facial</option>
+                    <option>Manicure</option>
+                </select>
+
+
+                <select>
+                    <option>Select Staff (Any)</option>
+                    <option>Sarah</option>
+                    <option>Maria</option>
+                    <option>Hina</option>
+                </select>
+
+
+                <input type="date" id="dateSelect">
+
+
+                <select>
+                    <option>Select Time</option>
+                    <option>10:00 AM</option>
+                    <option>12:00 PM</option>
+                    <option>02:00 PM</option>
+                    <option>04:00 PM</option>
+                    <option>06:00 PM</option>
+                    <option>08:00 PM</option>
+                </select>
+
+
+                <button class="availability-btn"
+                        onclick="checkAvailability()">
+                    Check Availability
+                </button>
+
+                <p id="availabilityMessage"></p>
+
+            </div>
+
+
+            <!-- Help -->
+
+            <div class="help-box">
+
+                <h3>Need Help?</h3>
+
+                <p>
+                    Our support team is here to help you.
+                </p>
+
+                <button onclick="openWhatsApp()">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Chat on WhatsApp
+                </button>
+
+            </div>
+
+
+            <!-- Salon Info -->
+
+            <div class="salon-info">
+
+                <h2>Salon Information</h2>
+
+                <div class="info-item">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <div>
+                        <strong>Address</strong>
+                        <p>
+                            House # 35, Commercial Zone,
+                            DHA Phase 6, Lahore, Punjab
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <div>
+                        <strong>Phone</strong>
+                        <p>0321 1234567</p>
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    <div>
+                        <strong>WhatsApp</strong>
+                        <p>0321 1234567</p>
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <i class="fa-regular fa-envelope"></i>
+
+                    <div>
+                        <strong>Email</strong>
+                        <p>info@envysalon.pk</p>
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <i class="fa-solid fa-globe"></i>
+
+                    <div>
+                        <strong>Website</strong>
+                        <p>www.envysalon.pk</p>
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    <div>
+                        <strong>Opening Hours</strong>
+                        <p>Mon – Sun: 10:00 AM – 10:00 PM</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<!-- Toast -->
+
+<div class="toast" id="toast"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

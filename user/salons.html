@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===== PRIMARY META ===== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salons Directory — Find Best Ladies Salons in Pakistan</title>
+  <meta name="description" content="Browse and compare top-rated ladies salons in Pakistan. Find salons by city, area, service, and more. Book your appointment today." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pakbeauty360.com/salons.html" />
+
+  <!-- ===== OPEN GRAPH ===== -->
+  <meta property="og:title" content="Salons Directory — Find Best Ladies Salons in Pakistan" />
+  <meta property="og:description" content="Browse and compare top-rated ladies salons in Pakistan. Book your appointment today." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pakbeauty360.com/salons.html" />
+
+  <!-- ===== FAVICON ===== -->
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+
+  <!-- ===== FONTS ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- ===== FONT AWESOME ===== -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <!-- ===== STYLES ===== -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="salons.css" />
+
+  <!-- ===== JSON-LD SCHEMA ===== -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Salons Directory — PakBeauty360",
+      "description": "Browse and compare top-rated ladies salons in Pakistan.",
+      "url": "https://pakbeauty360.com/salons.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "PakBeauty360",
+        "url": "https://pakbeauty360.com/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header class="navbar" role="banner" aria-label="Main navigation">
+    <a href="index.html" class="brand" aria-label="PakBeauty360 Home">
+      <span class="brand-mark" aria-hidden="true">PB</span>
+      <span class="brand-text">
+        <strong>PakBeauty<span>360</span></strong>
+        <small>Beauty. Discover. Book.</small>
+      </span>
+    </a>
+
+    <nav id="navMenu" role="navigation" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="salons.html" class="active" aria-current="page">Salons</a>
+      <a href="services.html">Services</a>
+      <a href="offers.html">Offers</a>
+      <a href="blog.html">Blog</a>
+      <a href="for-salons.html">For Salons</a>
+    </nav>
+
+    <div class="nav-actions">
+
+      <!-- Favorites Button (Desktop) -->
+      <div class="fav-wrapper" id="favWrapper">
+        <button class="fav-btn" id="favBtn" aria-label="Favorites">
+          <i class="fa-regular fa-heart"></i>
+          <span class="fav-badge" id="favBadge" style="display:none;">0</span>
+        </button>
+        <div class="fav-dropdown" id="favDropdown">
+          <div class="fav-header">
+            <h4>My Favorites</h4>
+          </div>
+          <ul class="fav-list" id="favList">
+            <!-- Rendered by JavaScript -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Notification Bell (Desktop) -->
+      <div class="notif-wrapper">
+        <button class="notif-btn" id="notifBtn" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notif-badge" id="notifBadge">0</span>
+        </button>
+        <div class="notif-dropdown" id="notifDropdown">
+          <div class="notif-header">
+            <h4>Notifications</h4>
+          </div>
+          <ul class="notif-list" id="notifList">
+            <!-- Rendered by JavaScript -->
+          </ul>
+        </div>
+      </div>
+
+      <a href="login.html" class="login-btn">Login</a>
+      <a href="signup.html" class="signup-btn">Sign Up</a>
+      <button class="country-btn" aria-label="Select country">🇵🇰 PK ⌄</button>
+    </div>
+
+    <!-- Favorites + Notification (Mobile — next to hamburger) -->
+    <div class="mobile-nav-icons">
+      <div class="fav-wrapper" id="favWrapperMobile">
+        <button class="fav-btn" id="favBtnMobile" aria-label="Favorites">
+          <i class="fa-regular fa-heart"></i>
+          <span class="fav-badge" id="favBadgeMobile" style="display:none;">0</span>
+        </button>
+      </div>
+
+      <div class="notif-wrapper notif-wrapper-mobile">
+        <button class="notif-btn" id="notifBtnMobile" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notif-badge" id="notifBadgeMobile">0</span>
+        </button>
+        <div class="notif-dropdown notif-dropdown-mobile" id="notifDropdownMobile">
+          <div class="notif-header">
+            <h4>Notifications</h4>
+          </div>
+          <ul class="notif-list" id="notifListMobile">
+            <!-- Rendered by JavaScript -->
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      ☰
+    </button>
+  </header>
+
+  <!-- ================= FAVORITES FULL-SCREEN OVERLAY (Mobile) ================= -->
+  <div class="fav-overlay" id="favOverlay" style="display:none;">
+    <div class="fav-overlay-header">
+      <h3><i class="fas fa-heart" style="color:var(--pink);"></i> My Favorites</h3>
+      <button class="fav-overlay-close" id="favOverlayClose" aria-label="Close">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <ul class="fav-overlay-list" id="favOverlayList">
+      <!-- Rendered by JavaScript -->
+    </ul>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="main-content" role="main">
+
+    <!-- ===== HERO SECTION (Left Text + Right Image) ===== -->
+    <section class="salons-hero" aria-labelledby="hero-title">
+      <div class="salons-hero-container">
+        <div class="hero-left">
+          <h1 id="hero-title">
+            Discover The Best Salons
+            <br />
+            for your beauty needs
+          </h1>
+          <p>Explore top-rated salons near you. Choose from hundreds of trusted beauty &amp; wellness experts.</p>
+
+          <!-- Stats -->
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>500+</strong>
+              <span>Salons</span>
+            </div>
+            <div class="stat-item">
+              <strong>50+</strong>
+              <span>Cities</span>
+            </div>
+            <div class="stat-item">
+              <strong>1000+</strong>
+              <span>Services</span>
+            </div>
+            <div class="stat-item">
+              <strong>10K+</strong>
+              <span>Happy Clients</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80" alt="Salon" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SEARCH BAR (Below Hero) ===== -->
+    <section class="search-section">
+      <div class="search-container">
+        <form class="search-form-large" id="searchForm">
+          <div class="search-input-group">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search Salon Name, Area or Service..." autocomplete="off" />
+          </div>
+          <div class="search-select-group">
+            <select id="filterCity">
+              <option value="all" selected>All Cities</option>
+              <option value="lahore">Lahore</option>
+              <option value="islamabad" disabled>Islamabad</option>
+              <option value="karachi" disabled>Karachi</option>
+              <option value="rawalpindi" disabled>Rawalpindi</option>
+              <option value="multan" disabled>Multan</option>
+              <option value="faisalabad" disabled>Faisalabad</option>
+              <option value="peshawar" disabled>Peshawar</option>
+              <option value="quetta" disabled>Quetta</option>
+            </select>
+            <select id="filterCategory">
+              <option value="all">All Categories</option>
+              <option value="hair">Hair</option>
+              <option value="makeup">Makeup</option>
+              <option value="nails">Nails</option>
+              <option value="skincare">Skin Care</option>
+              <option value="bridal">Bridal</option>
+              <option value="spa">Spa</option>
+            </select>
+          </div>
+          <button type="submit" class="search-btn-large">
+            <i class="fas fa-search"></i> Search Salons
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== DIRECTORY (Sidebar + Grid) ===== -->
+    <section class="salons-directory section" aria-label="Salon listings">
+      <div class="directory-layout">
+
+        <!-- ===== LEFT SIDEBAR FILTERS ===== -->
+        <aside class="filters-sidebar" aria-label="Salon filters">
+
+          <div class="sidebar-header">
+            <h3><i class="fas fa-sliders-h"></i> Filters</h3>
+          </div>
+
+          <!-- 1. Salon Highlights -->
+          <div class="sidebar-group">
+            <h4 class="sidebar-group-title">Salon Highlights</h4>
+            <div class="sidebar-checkboxes" id="salonHighlightsFilters">
+              <label class="sidebar-checkbox">
+                <input type="checkbox" name="salonHighlight" value="affordable" />
+                <span>Affordable Salons</span>
+              </label>
+              <label class="sidebar-checkbox">
+                <input type="checkbox" name="salonHighlight" value="top-rated" />
+                <span>Top Rated Salons</span>
+              </label>
+              <label class="sidebar-checkbox">
+                <input type="checkbox" name="salonHighlight" value="nearby" />
+                <span>Nearby Salons</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 2. Area -->
+          <div class="sidebar-group">
+            <h4 class="sidebar-group-title">Area</h4>
+            <select id="filterArea" class="sidebar-area-select">
+              <option value="all">All Areas</option>
+              <optgroup label="DHA / Defence">
+                <option value="dha-phase-1">DHA Phase 1</option>
+                <option value="dha-phase-2">DHA Phase 2</option>
+                <option value="dha-phase-3">DHA Phase 3</option>
+                <option value="dha-phase-4">DHA Phase 4</option>
+                <option value="dha-phase-5">DHA Phase 5</option>
+                <option value="dha-phase-6">DHA Phase 6</option>
+                <option value="dha-phase-7">DHA Phase 7</option>
+                <option value="dha-phase-8">DHA Phase 8</option>
+                <option value="dha-phase-9">DHA Phase 9</option>
+                <option value="dha-phase-9-prism">DHA Phase 9 Prism</option>
+                <option value="dha-phase-10">DHA Phase 10</option>
+                <option value="dha-phase-11">DHA Phase 11</option>
+                <option value="dha-phase-12-eme">DHA Phase 12 / EME</option>
+                <option value="dha-phase-13">DHA Phase 13</option>
+                <option value="askari">Askari</option>
+                <option value="cavalry-ground">Cavalry Ground</option>
+                <option value="walton">Walton</option>
+                <option value="lahore-cantt">Lahore Cantt</option>
+              </optgroup>
+              <optgroup label="Gulberg / Central Lahore">
+                <option value="gulberg-ii">Gulberg II</option>
+                <option value="gulberg-iii">Gulberg III</option>
+                <option value="liberty">Liberty</option>
+                <option value="mm-alam-road">MM Alam Road</option>
+                <option value="main-market-gulberg">Main Market Gulberg</option>
+                <option value="shadman">Shadman</option>
+                <option value="jail-road">Jail Road</option>
+                <option value="garhi-shahu">Garhi Shahu</option>
+                <option value="mall-road">Mall Road</option>
+                <option value="mozang">Mozang</option>
+                <option value="ichhra">Ichhra</option>
+              </optgroup>
+              <optgroup label="Model Town / Garden Town">
+                <option value="model-town">Model Town</option>
+                <option value="model-town-extension">Model Town Extension</option>
+                <option value="garden-town">Garden Town</option>
+                <option value="new-garden-town">New Garden Town</option>
+                <option value="faisal-town">Faisal Town</option>
+                <option value="muslim-town">Muslim Town</option>
+                <option value="kot-lakhpat">Kot Lakhpat</option>
+              </optgroup>
+              <optgroup label="Johar Town / South Lahore">
+                <option value="johar-town-phase-1">Johar Town Phase 1</option>
+                <option value="johar-town-phase-2">Johar Town Phase 2</option>
+                <option value="wapda-town">Wapda Town</option>
+                <option value="township">Township</option>
+                <option value="green-town">Green Town</option>
+                <option value="pia-housing-society">PIA Housing Society</option>
+                <option value="pcsir-housing-society">PCSIR Housing Society</option>
+                <option value="punjab-university-housing-society">Punjab University Housing Society</option>
+                <option value="canal-view">Canal View</option>
+                <option value="nawab-town">Nawab Town</option>
+                <option value="ali-town">Ali Town</option>
+                <option value="valencia">Valencia</option>
+                <option value="lda-avenue">LDA Avenue</option>
+              </optgroup>
+              <optgroup label="Allama Iqbal Town / Samanabad">
+                <option value="allama-iqbal-town">Allama Iqbal Town</option>
+                <option value="huma-block">Huma Block</option>
+                <option value="kashmir-block">Kashmir Block</option>
+                <option value="raza-block">Raza Block</option>
+                <option value="karim-block">Karim Block</option>
+                <option value="jahanzaib-block">Jahanzaib Block</option>
+                <option value="neelam-block">Neelam Block</option>
+                <option value="samanabad">Samanabad</option>
+                <option value="gulshan-e-ravi">Gulshan-e-Ravi</option>
+                <option value="sabzazar">Sabzazar</option>
+                <option value="mustafa-town">Mustafa Town</option>
+                <option value="awan-town">Awan Town</option>
+                <option value="margazar-colony">Margazar Colony</option>
+              </optgroup>
+              <optgroup label="Bahria / Raiwind Side">
+                <option value="bahria-town-lahore">Bahria Town Lahore</option>
+                <option value="lake-city">Lake City</option>
+                <option value="etihad-town">Etihad Town</option>
+                <option value="raiwind">Raiwind</option>
+                <option value="thokar-niaz-baig">Thokar Niaz Baig</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- 3. Services -->
+          <div class="sidebar-group">
+            <h4 class="sidebar-group-title">Services</h4>
+            <div class="sidebar-checkboxes" id="serviceTypeFilters">
+              <!-- Rendered by JS from MASTER_SERVICES -->
+            </div>
+          </div>
+
+          <!-- 4. Price Range -->
+          <div class="sidebar-group">
+            <h4 class="sidebar-group-title">Price Range</h4>
+            <div class="sidebar-checkboxes" id="priceRangeFilters">
+              <label class="sidebar-checkbox">
+                <input type="checkbox" name="priceRange" value="under-1500" />
+                <span>Under PKR 1,500</span>
+              </label>
+              <label class="sidebar-checkbox">
+                <input type="checkbox" name="priceRange" value="1500-3000" />
+                <span>PKR 1,500 – 3,000</span>
+              </label>
+              <label class="sidebar-checkbox">
+                <input type="checkbox" name="priceRange" value="3000-5000" />
+                <span>PKR 3,000 – 5,000</span>
+              </label>
+              <label class="sidebar-checkbox">
+                <input type="checkbox" name="priceRange" value="above-5000" />
+                <span>Above PKR 5,000</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 5. Rating -->
+          <div class="sidebar-group">
+            <h4 class="sidebar-group-title">Rating</h4>
+            <div class="sidebar-checkboxes">
+              <label class="sidebar-checkbox">
+                <input type="checkbox" name="ratingFilter" value="5" />
+                <span>5 Stars</span>
+              </label>
+              <label class="sidebar-checkbox">
+                <input type="checkbox" name="ratingFilter" value="4" />
+                <span>4 Stars &amp; Up</span>
+              </label>
+              <label class="sidebar-checkbox">
+                <input type="checkbox" name="ratingFilter" value="3" />
+                <span>3 Stars &amp; Up</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 6. Salon Type -->
+          <div class="sidebar-group">
+            <h4 class="sidebar-group-title">Salon Type</h4>
+            <div class="sidebar-checkboxes">
+              <label class="sidebar-checkbox">
+                <input type="checkbox" name="salonType" value="all" />
+                <span>All Salons</span>
+              </label>
+              <label class="sidebar-checkbox">
+                <input type="checkbox" name="salonType" value="partner" />
+                <span>Partner Salon</span>
+              </label>
+              <label class="sidebar-checkbox">
+                <input type="checkbox" name="salonType" value="premium" />
+                <span>Premium Salon</span>
+              </label>
+              <label class="sidebar-checkbox">
+                <input type="checkbox" name="salonType" value="verified" />
+                <span>Verified Salon</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Apply / Reset Filters -->
+          <div class="sidebar-quick-filter-actions">
+            <button type="button" class="filter-btn" id="applyFilters">
+              <i class="fas fa-search"></i> Apply Filters
+            </button>
+            <button type="button" class="filter-btn reset-btn" id="resetFilters">
+              <i class="fas fa-undo"></i> Reset
+            </button>
+          </div>
+
+          <!-- Clear All -->
+          <button class="sidebar-clear-btn" id="clearAllSidebarFilters">
+            <i class="fas fa-times-circle"></i> Clear All Filters
+          </button>
+
+        </aside>
+
+        <!-- ===== RIGHT: RESULTS GRID + LOAD MORE ===== -->
+        <div class="directory-results">
+
+          <!-- Results Header: Title + Count + Sort -->
+          <div class="results-header">
+            <div class="results-title">
+              <h2>Popular Salons</h2>
+              <p id="resultsCount">Showing <strong>0</strong> of <strong>0</strong> salons</p>
+            </div>
+            <div class="sort-group">
+              <label for="sortBy">Sort by:</label>
+              <select id="sortBy">
+                <option value="rating">Popularity</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="reviews">Most Reviewed</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Salons Grid -->
+          <div class="salon-grid" id="salonGrid">
+            <!-- Rendered by JavaScript -->
+          </div>
+
+          <!-- Load More -->
+          <div class="load-more" id="loadMoreContainer">
+            <button class="load-more-btn" id="loadMoreBtn">
+              <span class="btn-text">Load More Salons</span>
+              <span class="btn-spinner" style="display:none;">
+                <i class="fas fa-spinner fa-spin"></i>
+              </span>
+              <i class="fas fa-chevron-down btn-icon"></i>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== TRUST BADGES ===== -->
+
+    <section class="trust-badges section">
+      <div class="trust-badges-container">
+        <div class="trust-badge">
+          <div class="trust-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div>
+            <h4>Verified Salons</h4>
+            <p>100% verified &amp; trusted</p>
+          </div>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-icon">
+            <i class="fas fa-tags"></i>
+          </div>
+          <div>
+            <h4>Best Prices</h4>
+            <p>Get best deals &amp; offers</p>
+          </div>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-icon">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <div>
+            <h4>Easy Booking</h4>
+            <p>Book in just a few clicks</p>
+          </div>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-icon">
+            <i class="fas fa-headset"></i>
+          </div>
+          <div>
+            <h4>24/7 Support</h4>
+            <p>We're here to help you</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">PB</span>
+          <span class="brand-text">
+            <strong>PakBeauty<span>360</span></strong>
+            <small>Beauty. Discover. Book.</small>
+          </span>
+        </a>
+        <p>Your trusted platform to discover and book the best ladies salons in Pakistan.</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="salons.html">Salons</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="offers.html">Offers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>For Salons</h4>
+          <ul>
+            <li><a href="for-salons.html">Join Us</a></li>
+            <li><a href="for-salons.html#registration">Register</a></li>
+            <li><a href="login.html">Salon Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PakBeauty360. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= BOOK ONLINE MODAL (3-Step) ================= -->
+  <div class="booking-modal-overlay" id="bookingModalOverlay" style="display:none;">
+    <div class="booking-modal" id="bookingModal">
+
+      <button class="booking-modal-close" id="bookingModalClose" aria-label="Close">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <!-- STEP 1: FORM + PAYMENT -->
+      <div class="booking-modal-step" id="bookingStep1">
+        <div class="booking-modal-header">
+          <h2><i class="fas fa-calendar-plus"></i> Book Online</h2>
+          <p class="booking-modal-subtitle">Fill the form &amp; review payment details</p>
+        </div>
+
+        <div class="first-booking-badge" id="firstBookingBadge" style="display:none;">
+          <i class="fas fa-gift"></i>
+          <span>🎉 First Booking Discount: <strong>20% OFF</strong> applied!</span>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+          <div class="booking-form-group">
+            <label for="bookingName">Full Name <span class="required">*</span></label>
+            <input type="text" id="bookingName" placeholder="Enter your name" required />
+          </div>
+
+          <div class="booking-form-group">
+            <label for="bookingPhone">Phone Number <span class="required">*</span></label>
+            <input type="tel" id="bookingPhone" placeholder="03XX-XXXXXXX" required />
+          </div>
+
+          <div class="booking-form-group">
+            <label for="bookingEmail">Email (Optional)</label>
+            <input type="email" id="bookingEmail" placeholder="your@email.com" />
+          </div>
+
+          <div class="booking-form-row">
+            <div class="booking-form-group">
+              <label for="bookingDate">Preferred Date <span class="required">*</span></label>
+              <input type="date" id="bookingDate" required />
+            </div>
+            <div class="booking-form-group">
+              <label for="bookingTime">Preferred Time <span class="required">*</span></label>
+              <input type="time" id="bookingTime" required />
+            </div>
+          </div>
+
+          <div class="booking-form-group">
+            <label for="bookingService">Service <span class="required">*</span></label>
+            <select id="bookingService" required>
+              <option value="">Select a service</option>
+            </select>
+          </div>
+
+          <div class="booking-form-group">
+            <label for="bookingNotes">Notes (Optional)</label>
+            <textarea id="bookingNotes" rows="2" placeholder="Any special requests..."></textarea>
+          </div>
+
+          <div class="claim-payment-section">
+            <h3><i class="fas fa-wallet"></i> Payment Breakdown</h3>
+            <div class="claim-payment-row">
+              <span>Advance Payment</span>
+              <span id="bookingAdvancePayment">Rs. 500</span>
+            </div>
+            <div class="claim-payment-row">
+              <span>Platform Fee</span>
+              <span id="bookingPlatformFee">Rs. 199</span>
+            </div>
+            <div class="claim-payment-row claim-payment-total">
+              <span>Total Payable</span>
+              <span id="bookingTotalPayable">Rs. 699</span>
+            </div>
+          </div>
+
+          <div class="claim-methods-section">
+            <h4>Payment Methods</h4>
+            <ul class="claim-methods-list">
+              <li><i class="fas fa-mobile-alt"></i> Easypaisa: <strong>0321-1234567</strong></li>
+              <li><i class="fas fa-mobile-alt"></i> JazzCash: <strong>0321-1234567</strong></li>
+              <li><i class="fas fa-university"></i> Bank (HBL): <strong>1234-5678-9012</strong></li>
+            </ul>
+          </div>
+
+          <div class="claim-notice">
+            <i class="fas fa-info-circle"></i>
+            <span>You can close this page to pay, then come back to upload your screenshot.</span>
+          </div>
+
+          <div class="booking-modal-actions">
+            <button type="button" class="claim-btn-secondary" id="bookingCancelBtn">Cancel</button>
+            <button type="submit" class="claim-btn-primary" id="bookingProceedBtn">
+              Proceed to Pay <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STEP 2: UPLOAD SCREENSHOT -->
+      <div class="booking-modal-step" id="bookingStep2" style="display:none;">
+        <div class="booking-modal-header">
+          <h2><i class="fas fa-upload"></i> Upload Payment Screenshot</h2>
+          <p class="booking-modal-subtitle">Step 2 of 2</p>
+        </div>
+
+        <div class="claim-step2-info">
+          <i class="fas fa-check-circle"></i>
+          <span>You've paid <strong id="bookingPaidAmount">Rs. 699</strong>? Upload your payment screenshot to confirm your booking.</span>
+        </div>
+
+        <div class="claim-dropzone" id="bookingDropzone">
+          <input type="file" id="bookingFileInput" accept="image/*" style="display:none;" />
+          <div class="claim-dropzone-content" id="bookingDropzoneContent">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p class="claim-dropzone-title">Drag &amp; drop your screenshot here</p>
+            <p class="claim-dropzone-sub">or click to browse</p>
+            <p class="claim-dropzone-hint">Supported: JPG, PNG (max 5MB)</p>
+          </div>
+          <div class="claim-preview" id="bookingPreview" style="display:none;">
+            <img id="bookingPreviewImg" src="" alt="Preview" />
+            <button class="claim-preview-remove" id="bookingPreviewRemove" type="button">
+              <i class="fas fa-trash"></i> Remove
+            </button>
+          </div>
+        </div>
+
+        <div class="claim-whatsapp-section">
+          <p class="claim-whatsapp-title">Or send via WhatsApp</p>
+          <a href="https://wa.me/923211234567" target="_blank" rel="noopener" class="claim-whatsapp-btn">
+            <i class="fab fa-whatsapp"></i> Send to WhatsApp: 0321-1234567
+          </a>
+        </div>
+
+        <div class="claim-notice">
+          <i class="fas fa-info-circle"></i>
+          <span>If you close this page, your progress is saved. Come back anytime to upload.</span>
+        </div>
+
+        <div class="booking-modal-actions">
+          <button type="button" class="claim-btn-secondary" id="bookingBackBtn">
+            <i class="fas fa-arrow-left"></i> Back
+          </button>
+          <button type="button" class="claim-btn-primary" id="bookingConfirmBtn" disabled>
+            Confirm Booking
+          </button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="booking-modal-step" id="bookingSuccessState" style="display:none;">
+        <div class="claim-success-content">
+          <div class="claim-success-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h2>Screenshot Received!</h2>
+          <p>
+            Our team will verify your payment within <strong>30 minutes</strong>.
+            You'll receive a confirmation SMS with booking details shortly.
+          </p>
+          <p class="claim-success-closing">
+            <i class="fas fa-clock"></i> Closing in 5 seconds...
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= TOAST ================= -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="script.js" defer></script>
+  <script src="salons.js" defer></script>
+
+</body>
+</html>

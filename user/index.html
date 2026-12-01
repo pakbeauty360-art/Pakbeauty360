@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ===== PRIMARY META ===== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PakBeauty360 — Find & Book Best Ladies Salons in Pakistan</title>
+  <meta name="description"
+    content="Discover top-rated ladies salons in Pakistan. Compare services, read reviews, and book appointments instantly at PakBeauty360." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pakbeauty360.com/" />
+
+  <!-- ===== OPEN GRAPH / SOCIAL ===== -->
+  <meta property="og:title" content="PakBeauty360 — Find & Book Best Ladies Salons in Pakistan" />
+  <meta property="og:description"
+    content="Discover top-rated ladies salons in Pakistan. Compare services, read reviews, and book appointments instantly." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pakbeauty360.com/" />
+  <meta property="og:image" content="https://pakbeauty360.com/images/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PakBeauty360 — Find & Book Best Ladies Salons" />
+  <meta name="twitter:description"
+    content="Discover top-rated ladies salons in Pakistan. Book appointments instantly." />
+
+  <!-- ===== FAVICON ===== -->
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <!-- ===== FONTS ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet" />
+
+  <!-- ===== FONT AWESOME ===== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- ===== STYLES ===== -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="index.css" />
+  <link rel="stylesheet" href="bottom-nav.css" />
+  <link rel="stylesheet" href="newsletter-popup.css" />
+
+  <!-- ===== JSON-LD SCHEMA MARKUP ===== -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "PakBeauty360",
+      "url": "https://pakbeauty360.com/",
+      "description": "Find and book the best ladies salons in Pakistan.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://pakbeauty360.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- ================= PENDING CLAIM BANNER ================= -->
+  <div class="pending-claim-banner" id="pendingClaimBanner" style="display:none;">
+    <div class="pending-claim-banner-content">
+      <i class="fas fa-clipboard-list"></i>
+      <span id="pendingClaimBannerText">You have a pending claim.</span>
+      <button class="pending-claim-banner-btn" id="pendingClaimBannerBtn">
+        <i class="fas fa-upload"></i> Complete Now
+      </button>
+      <button class="pending-claim-banner-close" id="pendingClaimBannerClose" aria-label="Dismiss">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+
+  <header class="navbar" role="banner" aria-label="Main navigation">
+    <a href="/user/index.html" class="brand" aria-label="PakBeauty360 Home">
+      <span class="brand-mark" aria-hidden="true">PB</span>
+      <span class="brand-text">
+        <strong>PakBeauty<span>360</span></strong>
+        <small>Beauty. Discover. Book.</small>
+      </span>
+    </a>
+
+    <nav id="navMenu" role="navigation" aria-label="Primary navigation">
+      <a href="/user/index.html" class="active" aria-current="page">Home</a>
+      <a href="/user/salons.html">Salons</a>
+      <a href="/user/services.html">Services</a>
+      <a href="/user/offers.html">Offers</a>
+      <a href="/user/blog.html">Blog</a>
+      <a href="/user/for-salons.html">For Salons</a>
+    </nav>
+
+    <div class="nav-actions">
+
+      <!-- Favorites Button (Desktop) -->
+      <div class="fav-wrapper" id="favWrapper">
+        <button class="fav-btn" id="favBtn" aria-label="Favorites">
+          <i class="fa-regular fa-heart"></i>
+          <span class="fav-badge" id="favBadge" style="display:none;">0</span>
+        </button>
+        <div class="fav-dropdown" id="favDropdown">
+          <div class="fav-header">
+            <h4>My Favorites</h4>
+          </div>
+          <ul class="fav-list" id="favList">
+            <!-- Rendered by JavaScript -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Notification Bell (Desktop) -->
+      <div class="notif-wrapper">
+        <button class="notif-btn" id="notifBtn" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notif-badge" id="notifBadge">0</span>
+        </button>
+        <div class="notif-dropdown" id="notifDropdown">
+          <div class="notif-header">
+            <h4>Notifications</h4>
+          </div>
+          <ul class="notif-list" id="notifList">
+            <!-- Rendered by JavaScript -->
+          </ul>
+        </div>
+      </div>
+
+      <a href="/user/login.html" class="login-btn" aria-label="Login to your account">Login</a>
+      <a href="/user/signup.html" class="signup-btn" aria-label="Create a new account">Sign Up</a>
+      <button class="country-btn" aria-label="Select country">🇵🇰 PK ⌄</button>
+    </div>
+
+    <!-- Favorites + Notification (Mobile — next to hamburger) -->
+    <div class="mobile-nav-icons">
+      <div class="fav-wrapper" id="favWrapperMobile">
+        <button class="fav-btn" id="favBtnMobile" aria-label="Favorites">
+          <i class="fa-regular fa-heart"></i>
+          <span class="fav-badge" id="favBadgeMobile" style="display:none;">0</span>
+        </button>
+      </div>
+
+      <div class="notif-wrapper notif-wrapper-mobile">
+        <button class="notif-btn" id="notifBtnMobile" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notif-badge" id="notifBadgeMobile">0</span>
+        </button>
+        <div class="notif-dropdown notif-dropdown-mobile" id="notifDropdownMobile">
+          <div class="notif-header">
+            <h4>Notifications</h4>
+          </div>
+          <ul class="notif-list" id="notifListMobile">
+            <!-- Rendered by JavaScript -->
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      ☰
+    </button>
+  </header>
+
+  <!-- ================= FAVORITES FULL-SCREEN OVERLAY (Mobile) ================= -->
+  <div class="fav-overlay" id="favOverlay" style="display:none;">
+    <div class="fav-overlay-header">
+      <h3><i class="fas fa-heart" style="color:var(--pink);"></i> My Favorites</h3>
+      <button class="fav-overlay-close" id="favOverlayClose" aria-label="Close">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <ul class="fav-overlay-list" id="favOverlayList">
+      <!-- Rendered by JavaScript -->
+    </ul>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+
+  <main id="main-content" role="main">
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-slider" id="heroSlider">
+        <div class="hero-slide active"
+          style="background-image: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1920&q=80');">
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-slide"
+          style="background-image: url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1920&q=80');">
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-slide"
+          style="background-image: url('https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1920&q=80');">
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-slide"
+          style="background-image: url('https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1920&q=80');">
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-slide"
+          style="background-image: url('https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1920&q=80');">
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-slide"
+          style="background-image: url('https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1920&q=80');">
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-dots" id="heroDots"></div>
+      </div>
+
+      <div class="hero-container">
+        <div class="hero-content">
+          <h1 id="hero-title">
+            Find &amp; Book the Best
+            <br />
+            Ladies <span>Salons</span> in Pakistan
+          </h1>
+          <p>
+            Discover top-rated salons, compare services,
+            <br />
+            read reviews and book your appointment instantly.
+          </p>
+
+          <aside class="offer-card" aria-label="Special offer">
+            <strong>✦ Book &amp; Get</strong>
+            <h3>20% OFF</h3>
+            <p>On your first booking</p>
+            <a href="/user/offers.html" class="offer-link-btn">Explore Offers</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SEARCH BAR ===== -->
+    <section class="search-section" id="search-section">
+      <div class="search-container">
+        <form class="search-form" id="searchForm" role="search" aria-label="Search salons">
+          <div class="search-input-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search salon or service..." autocomplete="off"
+              aria-label="Search for salons and services" />
+            <div class="autocomplete-dropdown" id="autocompleteDropdown"></div>
+          </div>
+          <button type="submit" class="search-btn" id="searchBtn">
+            <i class="fas fa-search"></i> Search
+          </button>
+        </form>
+
+        <!-- Category chips (Men's Salon removed, "More" triggers dropdown) -->
+        <div class="category-chips-wrapper">
+          <div class="category-chips">
+            <button class="chip active" data-category="all">All</button>
+            <button class="chip" data-category="hair">Hair</button>
+            <button class="chip" data-category="makeup">Makeup</button>
+            <button class="chip" data-category="nails">Nails</button>
+            <button class="chip" data-category="skincare">Skin Care</button>
+            <button class="chip" data-category="bridal">Bridal</button>
+            <button class="chip" data-category="massage">Massage</button>
+            <button class="chip more" id="moreChipBtn" aria-expanded="false" aria-controls="moreChipsDropdown">
+              More <i class="fas fa-chevron-down"></i>
+            </button>
+          </div>
+
+          <!-- More dropdown (hidden by default) -->
+          <div class="more-chips-dropdown" id="moreChipsDropdown" style="display:none;">
+            <button class="chip" data-category="threading">Threading</button>
+            <button class="chip" data-category="waxing">Waxing</button>
+            <button class="chip" data-category="keratin">Keratin</button>
+            <button class="chip" data-category="hair-treatment">Hair Treatment</button>
+            <button class="chip" data-category="body-massage">Body Massage</button>
+            <button class="chip" data-category="hair-extension">Hair Extension</button>
+            <button class="chip" data-category="ironing">Ironing</button>
+            <button class="chip" data-category="blowdry">Blowdry</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FILTERED RESULTS SECTION ===== -->
+    <section class="section filtered-results-section" id="filteredResults" style="display:none;">
+      <div class="section-header">
+        <h2>🔍 Filtered Results</h2>
+        <p id="filteredResultsCount"></p>
+      </div>
+      <div class="filtered-results-grid" id="filteredResultsGrid">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </section>
+
+    <!-- ===== SEARCH RESULTS ===== -->
+    <section class="section search-results-section" id="searchResults" style="display:none;">
+      <div class="section-header">
+        <h2>Search Results</h2>
+        <p id="searchResultsCount"></p>
+      </div>
+      <div class="search-results-grid" id="searchResultsGrid"></div>
+    </section>
+
+    <!-- ===== POPULAR SALONS SECTION ===== -->
+    <section class="section popular-salons-section" id="popularSalons" aria-labelledby="popular-salons-title">
+      <div class="section-heading">
+        <h2 id="popular-salons-title">⭐ Popular Salons</h2>
+        <a href="/user/salons.html" class="view-all-link">View All <i class="fas fa-arrow-right"
+            aria-hidden="true"></i></a>
+      </div>
+      <div class="salon-grid" id="popularSalonGrid"></div>
+    </section>
+
+    <!-- ===== NEARBY SALONS SECTION ===== -->
+    <section class="section nearby-salons-section" id="nearbySalons" aria-labelledby="nearby-salons-title">
+      <div class="section-heading">
+        <h2 id="nearby-salons-title">📍 Nearby Salons</h2>
+        <a href="/user/salons.html" class="view-all-link">View All <i class="fas fa-arrow-right"
+            aria-hidden="true"></i></a>
+      </div>
+
+      <!-- Nearby geolocation status / share button (shown when needed) -->
+      <div class="nearby-location-notice" id="nearbyLocationNotice" style="display:none;">
+        <div class="nearby-location-notice-inner">
+          <i class="fas fa-location-crosshairs"></i>
+          <div class="nearby-location-notice-text">
+            <strong id="nearbyNoticeTitle">Share Your Location to Find Nearby Salons</strong>
+            <span id="nearbyNoticeSubtext">We'll show the closest salons to you.</span>
+          </div>
+          <button class="nearby-share-btn" id="nearbyShareBtn">
+            <i class="fas fa-location-arrow"></i> Share Your Location
+          </button>
+        </div>
+      </div>
+
+      <div class="nearby-salons-grid" id="nearbySalonsGrid"></div>
+    </section>
+
+    <!-- ===== SALONS NEAR YOU + FEATURED SALONS SECTION ===== -->
+    <section class="section salons-near-featured-section" id="salonsNearFeatured">
+      <div class="salons-near-featured-wrapper">
+
+        <!-- Salons Near You (Affordable salons) -->
+        <div class="salons-near-you-block">
+          <div class="section-heading">
+            <h2>📍 Affordable salons</h2>
+            <a href="/user/salons.html" class="view-all-link">View All <i class="fas fa-arrow-right"
+                aria-hidden="true"></i></a>
+          </div>
+          <div class="salons-near-you-grid" id="salonsNearYouGrid"></div>
+        </div>
+
+        <!-- Featured Salons (Top rated) -->
+        <div class="featured-salons-block">
+          <div class="section-heading">
+            <h2>✨ Top Rated Salons</h2>
+            <a href="/user/salons.html" class="view-all-link">View All <i class="fas fa-arrow-right"
+                aria-hidden="true"></i></a>
+          </div>
+          <div class="featured-salons-grid" id="featuredSalonsGrid"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== BLOG SECTION ===== -->
+    <section class="section blog-section" id="blog" aria-labelledby="blog-title">
+      <div class="blog-container">
+        <div class="blog-content">
+          <span class="blog-tag">📝 Blog</span>
+          <h2 id="blog-title">How to Choose the Perfect Salon for You</h2>
+          <p>
+            Finding the right salon can be overwhelming. From services offered to expertise,
+            hygiene standards, and customer reviews, there are many factors to consider.
+            This guide will help you make an informed decision for your next beauty experience.
+          </p>
+          <ul class="blog-tips">
+            <li><i class="fas fa-check-circle"></i> Check reviews and ratings</li>
+            <li><i class="fas fa-check-circle"></i> Look for hygiene and cleanliness</li>
+            <li><i class="fas fa-check-circle"></i> Ensure they offer your desired services</li>
+            <li><i class="fas fa-check-circle"></i> Compare pricing and packages</li>
+          </ul>
+          <a href="/user/blog.html" class="blog-read-btn">Read Full Article <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="blog-image">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80"
+            alt="Choosing the best salon" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS SECTION ===== -->
+    <section class="how-it-works section" id="how-it-works" aria-labelledby="how-title">
+      <div class="how-title">
+        <h2 id="how-title">How It Works</h2>
+        <p>
+          Simple steps to
+          <br />
+          book your favorite
+          <br />
+          salon
+        </p>
+      </div>
+
+      <ol class="steps" aria-label="Steps to book a salon">
+        <li class="step">
+          <span aria-hidden="true">🔍</span>
+          <i aria-hidden="true">1</i>
+          <div>
+            <b>Search</b>
+            <p>Search by city, area and service</p>
+          </div>
+        </li>
+
+        <li class="step">
+          <span aria-hidden="true">⚖️</span>
+          <i aria-hidden="true">2</i>
+          <div>
+            <b>Compare</b>
+            <p>Compare salons, services, prices &amp; reviews</p>
+          </div>
+        </li>
+
+        <li class="step">
+          <span aria-hidden="true">📅</span>
+          <i aria-hidden="true">3</i>
+          <div>
+            <b>Book</b>
+            <p>Choose date &amp; time and book</p>
+          </div>
+        </li>
+
+        <li class="step">
+          <span aria-hidden="true">👩</span>
+          <i aria-hidden="true">4</i>
+          <div>
+            <b>Visit &amp; Enjoy</b>
+            <p>Visit the salon and enjoy your service</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== POPULAR SERVICES SECTION ===== -->
+    <section class="section services-section" id="services" aria-labelledby="services-title">
+      <div class="section-header">
+        <div>
+          <h2 id="services-title">🔥 Popular Services</h2>
+          <p>Book the most requested services at top salons</p>
+        </div>
+        <a href="/user/services.html" class="view-all-btn" aria-label="View all services">
+          View All Services <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="service-grid" id="serviceGrid" role="tabpanel"></div>
+    </section>
+
+    <!-- ===== BEST OFFERS SECTION ===== -->
+    <section class="section offers-section" id="offers" aria-labelledby="offers-title">
+      <div class="section-heading">
+        <h2 id="offers-title">🎉 Best Offers</h2>
+        <a href="/user/offers.html" class="view-all-link">View All <i class="fas fa-arrow-right"
+            aria-hidden="true"></i></a>
+      </div>
+      <button class="my-pending-claim-btn" id="myPendingClaimBtn" style="display:none;">
+        <i class="fas fa-clipboard-list"></i> My Pending Claim
+      </button>
+      <div class="offers-grid" id="offersGrid"></div>
+    </section>
+
+    <!-- ===== DOUBLE DEAL SECTION (NEW) ===== -->
+    <section class="section double-deal-section" id="doubleDeal" aria-labelledby="double-deal-title">
+      <div class="section-heading">
+        <h2 id="double-deal-title">🎯 Double Deal</h2>
+        <a href="/user/offers.html" class="view-all-link">View All <i class="fas fa-arrow-right"
+            aria-hidden="true"></i></a>
+      </div>
+      <div class="offers-grid double-deal-grid" id="doubleDealGrid"></div>
+    </section>
+
+    <!-- ===== POPULAR PACKAGES + BEAUTY BOOKING MADE EASIER ===== -->
+    <section class="section packages-app-section" id="packagesApp">
+      <div class="packages-app-wrapper">
+
+        <!-- Popular Packages -->
+        <div class="popular-packages-block">
+          <div class="section-heading">
+            <h2>🎁 Popular Packages</h2>
+            <a href="/user/offers.html" class="view-all-link">View All Packages <i class="fas fa-arrow-right"
+                aria-hidden="true"></i></a>
+          </div>
+          <div class="packages-grid" id="packagesGrid"></div>
+        </div>
+
+        <!-- Beauty Booking Made Easier -->
+        <aside class="app-promo-block" aria-label="Download the app">
+          <h3>Beauty Booking Made Easier</h3>
+          <p>Book your favorite salons from anywhere with the PakBeauty360 app.</p>
+          <div class="app-store-buttons">
+            <a href="#" class="app-store-btn" aria-label="Get it on Google Play">
+              <i class="fab fa-google-play"></i>
+              <span>
+                <small>GET IT ON</small>
+                <strong>Google Play</strong>
+              </span>
+            </a>
+            <a href="#" class="app-store-btn" aria-label="Download on the App Store">
+              <i class="fab fa-apple"></i>
+              <span>
+                <small>Download on the</small>
+                <strong>App Store</strong>
+              </span>
+            </a>
+          </div>
+          <div class="app-phone-mockup" aria-hidden="true">
+            <div class="app-phone-screen">
+              <span class="app-phone-brand">PakBeauty<span>360</span></span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ===== TRUST CARDS SECTION ===== -->
+    <section class="section trust-cards-section">
+      <div class="trust-cards-container">
+        <div class="trust-card">
+          <div class="trust-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h3>Verified Salons</h3>
+          <p>Trusted &amp; Reviewed</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <h3>Easy Booking</h3>
+          <p>Quick &amp; Hassle Free</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Secure Payments</h3>
+          <p>100% Secure</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">
+            <i class="fas fa-tags"></i>
+          </div>
+          <h3>Best Price</h3>
+          <p>Great Deals Always</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHAT OUR COMMUNITY SAYS ===== -->
+    <section class="section testimonials-section" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="section-heading">
+        <h2 id="testimonials-title">💬 What Our Community Says</h2>
+        <a href="/user/reviews.html" class="view-all-link">View All Reviews <i class="fas fa-arrow-right"
+            aria-hidden="true"></i></a>
+      </div>
+      <div class="testimonials-grid" id="testimonialsGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="/user/index.html" class="brand">
+          <span class="brand-mark">PB</span>
+          <span class="brand-text">
+            <strong>PakBeauty<span>360</span></strong>
+            <small>Beauty. Discover. Book.</small>
+          </span>
+        </a>
+        <p>Your trusted platform to discover and book the best ladies salons in Pakistan.</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/user/index.html">Home</a></li>
+            <li><a href="/user/salons.html">Salons</a></li>
+            <li><a href="/user/services.html">Services</a></li>
+            <li><a href="/user/offers.html">Offers</a></li>
+            <li><a href="/user/blog.html">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>For Salons</h4>
+          <ul>
+            <li><a href="/user/for-salons.html">Join Us</a></li>
+            <li><a href="/user/for-salons.html#registration">Register</a></li>
+            <li><a href="/user/login.html">Salon Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="/user/help.html">Help Center</a></li>
+            <li><a href="/user/contact.html">Contact Us</a></li>
+            <li><a href="/user/privacy.html">Privacy Policy</a></li>
+            <li><a href="/user/terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PakBeauty360. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <a href="/admin/login.html" class="admin-hidden-link" aria-label="Admin Access">
+          ⚡ Admin
+        </a>
+        <span class="admin-shortcut-hint">(Ctrl+Shift+A)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= BOTTOM NAVIGATION (Mobile Only) ================= -->
+  <nav class="bottom-nav" id="bottomNav" role="navigation" aria-label="Bottom navigation">
+    <a href="/user/index.html" class="bottom-nav-item active" data-page="home">
+      <i class="fas fa-home"></i>
+      <span>Home</span>
+    </a>
+    <a href="#search-section" class="bottom-nav-item" data-page="search">
+      <i class="fas fa-search"></i>
+      <span>Search</span>
+    </a>
+    <a href="/user/salons.html" class="bottom-nav-item" data-page="salons">
+      <i class="fas fa-store"></i>
+      <span>Salons</span>
+    </a>
+    <a href="/user/offers.html" class="bottom-nav-item" data-page="offers">
+      <i class="fas fa-tags"></i>
+      <span>Offers</span>
+    </a>
+  </nav>
+
+  <!-- ================= NEWSLETTER POPUP ================= -->
+  <div class="newsletter-overlay" id="newsletterOverlay">
+    <div class="newsletter-popup">
+      <button class="newsletter-close" id="newsletterClose">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="newsletter-icon">
+        <i class="fas fa-envelope-open-text"></i>
+      </div>
+      <h3>Get 10% OFF on Your First Booking</h3>
+      <p>Subscribe to our newsletter and get exclusive offers, beauty tips, and promotions delivered to your inbox.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
+        <button type="submit" id="newsletterSubscribe">
+          <i class="fas fa-paper-plane"></i> Subscribe Now
+        </button>
+      </form>
+      <div class="newsletter-success" id="newsletterSuccess" style="display:none;">
+        <i class="fas fa-check-circle"></i>
+        <h4>You're subscribed!</h4>
+        <p>Check your inbox for exclusive offers and beauty tips.</p>
+      </div>
+      <p class="newsletter-note">No spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+
+  <!-- ================= CLAIM OFFER MODAL ================= -->
+  <div class="claim-modal-overlay" id="claimModalOverlay" style="display:none;">
+    <div class="claim-modal" id="claimModal">
+
+      <button class="claim-modal-close" id="claimModalClose" aria-label="Close">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <!-- STEP 1 -->
+      <div class="claim-modal-step" id="claimStep1">
+        <div class="claim-modal-header">
+          <h2><i class="fas fa-gift"></i> Claim Offer</h2>
+          <p class="claim-modal-subtitle">Review the offer details below</p>
+        </div>
+
+        <div class="claim-code-box">
+          <span class="claim-code-label">Offer Code</span>
+          <div class="claim-code-row">
+            <strong class="claim-code-value" id="claimCodeValue">—</strong>
+            <span class="claim-code-copied" id="claimCodeCopied">
+              <i class="fas fa-check"></i> Copied
+            </span>
+          </div>
+        </div>
+
+        <div class="claim-info-grid">
+          <div class="claim-info-item">
+            <span class="claim-info-label">Service</span>
+            <span class="claim-info-value" id="claimServiceName">—</span>
+          </div>
+          <div class="claim-info-item">
+            <span class="claim-info-label">Salon</span>
+            <span class="claim-info-value" id="claimSalonName">—</span>
+          </div>
+          <div class="claim-info-item">
+            <span class="claim-info-label">Location</span>
+            <span class="claim-info-value" id="claimLocation">—</span>
+          </div>
+          <div class="claim-info-item">
+            <span class="claim-info-label">Expires</span>
+            <span class="claim-info-value" id="claimExpiryTime">—</span>
+          </div>
+        </div>
+
+        <div class="claim-price-section">
+          <div class="claim-price-row">
+            <span>Original Price</span>
+            <span class="claim-price-original" id="claimOriginalPrice">—</span>
+          </div>
+          <div class="claim-price-row">
+            <span>Discounted Price</span>
+            <span class="claim-price-discounted" id="claimDiscountedPrice">—</span>
+          </div>
+          <div class="claim-price-row claim-price-save">
+            <span>You Save</span>
+            <span id="claimYouSave">—</span>
+          </div>
+        </div>
+
+        <div class="claim-payment-section">
+          <h3><i class="fas fa-wallet"></i> Payment Breakdown</h3>
+          <div class="claim-payment-row">
+            <span>Advance Payment</span>
+            <span id="claimAdvancePayment">—</span>
+          </div>
+          <div class="claim-payment-row">
+            <span>Platform Fee</span>
+            <span id="claimPlatformFee">—</span>
+          </div>
+          <div class="claim-payment-row claim-payment-total">
+            <span>Total Payable</span>
+            <span id="claimTotalPayable">—</span>
+          </div>
+        </div>
+
+        <div class="claim-methods-section">
+          <h4>Payment Methods</h4>
+          <ul class="claim-methods-list">
+            <li><i class="fas fa-mobile-alt"></i> Easypaisa: <strong>0321-1234567</strong></li>
+            <li><i class="fas fa-mobile-alt"></i> JazzCash: <strong>0321-1234567</strong></li>
+            <li><i class="fas fa-university"></i> Bank (HBL): <strong>1234-5678-9012</strong></li>
+          </ul>
+        </div>
+
+        <div class="claim-notice">
+          <i class="fas fa-info-circle"></i>
+          <span>You can close this page to pay, then come back to upload your screenshot.</span>
+        </div>
+
+        <div class="claim-modal-actions">
+          <button class="claim-btn-secondary" id="claimCancelBtn">Cancel</button>
+          <button class="claim-btn-primary" id="claimProceedBtn">
+            Proceed to Pay <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="claim-modal-step" id="claimStep2" style="display:none;">
+        <div class="claim-modal-header">
+          <h2><i class="fas fa-upload"></i> Upload Payment Screenshot</h2>
+          <p class="claim-modal-subtitle">Step 2 of 2</p>
+        </div>
+
+        <div class="claim-step2-info">
+          <i class="fas fa-check-circle"></i>
+          <span>You've paid <strong id="claimPaidAmount">Rs. 699</strong>? Upload your payment screenshot to confirm your booking.</span>
+        </div>
+
+        <div class="claim-dropzone" id="claimDropzone">
+          <input type="file" id="claimFileInput" accept="image/*" style="display:none;" />
+          <div class="claim-dropzone-content" id="claimDropzoneContent">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p class="claim-dropzone-title">Drag &amp; drop your screenshot here</p>
+            <p class="claim-dropzone-sub">or click to browse</p>
+            <p class="claim-dropzone-hint">Supported: JPG, PNG (max 5MB)</p>
+          </div>
+          <div class="claim-preview" id="claimPreview" style="display:none;">
+            <img id="claimPreviewImg" src="" alt="Preview" />
+            <button class="claim-preview-remove" id="claimPreviewRemove" type="button">
+              <i class="fas fa-trash"></i> Remove
+            </button>
+          </div>
+        </div>
+
+        <div class="claim-whatsapp-section">
+          <p class="claim-whatsapp-title">Or send via WhatsApp</p>
+          <a href="https://wa.me/923211234567" target="_blank" rel="noopener" class="claim-whatsapp-btn">
+            <i class="fab fa-whatsapp"></i> Send to WhatsApp: 0321-1234567
+          </a>
+        </div>
+
+        <div class="claim-notice">
+          <i class="fas fa-info-circle"></i>
+          <span>If you close this page, your progress is saved. Come back anytime to upload.</span>
+        </div>
+
+        <div class="claim-modal-actions">
+          <button class="claim-btn-secondary" id="claimBackBtn">
+            <i class="fas fa-arrow-left"></i> Back
+          </button>
+          <button class="claim-btn-primary" id="claimConfirmBtn" disabled>
+            Confirm Claim
+          </button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="claim-modal-step" id="claimSuccess" style="display:none;">
+        <div class="claim-success-content">
+          <div class="claim-success-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h2>Screenshot Received!</h2>
+          <p>
+            Our team will verify your payment within <strong>30 minutes</strong>.
+            You'll receive a confirmation SMS with booking details shortly.
+          </p>
+          <p class="claim-success-closing">
+            <i class="fas fa-clock"></i> Closing in 5 seconds...
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= BOOK ONLINE MODAL (3-Step) ================= -->
+  <div class="booking-modal-overlay" id="bookingModalOverlay" style="display:none;">
+    <div class="booking-modal" id="bookingModal">
+
+      <button class="booking-modal-close" id="bookingModalClose" aria-label="Close">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <!-- STEP 1 -->
+      <div class="booking-modal-step" id="bookingStep1">
+        <div class="booking-modal-header">
+          <h2><i class="fas fa-calendar-plus"></i> Book Online</h2>
+          <p class="booking-modal-subtitle">Fill the form & review payment details</p>
+        </div>
+
+        <div class="first-booking-badge" id="firstBookingBadge" style="display:none;">
+          <i class="fas fa-gift"></i>
+          <span>🎉 First Booking Discount: <strong>20% OFF</strong> applied!</span>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+          <div class="booking-form-group">
+            <label for="bookingName">Full Name <span class="required">*</span></label>
+            <input type="text" id="bookingName" placeholder="Enter your name" required />
+          </div>
+
+          <div class="booking-form-group">
+            <label for="bookingPhone">Phone Number <span class="required">*</span></label>
+            <input type="tel" id="bookingPhone" placeholder="03XX-XXXXXXX" required />
+          </div>
+
+          <div class="booking-form-group">
+            <label for="bookingEmail">Email (Optional)</label>
+            <input type="email" id="bookingEmail" placeholder="your@email.com" />
+          </div>
+
+          <div class="booking-form-row">
+            <div class="booking-form-group">
+              <label for="bookingDate">Preferred Date <span class="required">*</span></label>
+              <input type="date" id="bookingDate" required />
+            </div>
+            <div class="booking-form-group">
+              <label for="bookingTime">Preferred Time <span class="required">*</span></label>
+              <input type="time" id="bookingTime" required />
+            </div>
+          </div>
+
+          <div class="booking-form-group">
+            <label for="bookingService">Service <span class="required">*</span></label>
+            <select id="bookingService" required>
+              <option value="">Select a service</option>
+            </select>
+          </div>
+
+          <div class="booking-form-group">
+            <label for="bookingNotes">Notes (Optional)</label>
+            <textarea id="bookingNotes" rows="2" placeholder="Any special requests..."></textarea>
+          </div>
+
+          <div class="claim-payment-section">
+            <h3><i class="fas fa-wallet"></i> Payment Breakdown</h3>
+            <div class="claim-payment-row">
+              <span>Advance Payment</span>
+              <span id="bookingAdvancePayment">Rs. 500</span>
+            </div>
+            <div class="claim-payment-row">
+              <span>Platform Fee</span>
+              <span id="bookingPlatformFee">Rs. 199</span>
+            </div>
+            <div class="claim-payment-row claim-payment-total">
+              <span>Total Payable</span>
+              <span id="bookingTotalPayable">Rs. 699</span>
+            </div>
+          </div>
+
+          <div class="claim-methods-section">
+            <h4>Payment Methods</h4>
+            <ul class="claim-methods-list">
+              <li><i class="fas fa-mobile-alt"></i> Easypaisa: <strong>0321-1234567</strong></li>
+              <li><i class="fas fa-mobile-alt"></i> JazzCash: <strong>0321-1234567</strong></li>
+              <li><i class="fas fa-university"></i> Bank (HBL): <strong>1234-5678-9012</strong></li>
+            </ul>
+          </div>
+
+          <div class="claim-notice">
+            <i class="fas fa-info-circle"></i>
+            <span>You can close this page to pay, then come back to upload your screenshot.</span>
+          </div>
+
+          <div class="booking-modal-actions">
+            <button type="button" class="claim-btn-secondary" id="bookingCancelBtn">Cancel</button>
+            <button type="submit" class="claim-btn-primary" id="bookingProceedBtn">
+              Proceed to Pay <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="booking-modal-step" id="bookingStep2" style="display:none;">
+        <div class="booking-modal-header">
+          <h2><i class="fas fa-upload"></i> Upload Payment Screenshot</h2>
+          <p class="booking-modal-subtitle">Step 2 of 2</p>
+        </div>
+
+        <div class="claim-step2-info">
+          <i class="fas fa-check-circle"></i>
+          <span>You've paid <strong id="bookingPaidAmount">Rs. 699</strong>? Upload your payment screenshot to confirm your booking.</span>
+        </div>
+
+        <div class="claim-dropzone" id="bookingDropzone">
+          <input type="file" id="bookingFileInput" accept="image/*" style="display:none;" />
+          <div class="claim-dropzone-content" id="bookingDropzoneContent">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p class="claim-dropzone-title">Drag &amp; drop your screenshot here</p>
+            <p class="claim-dropzone-sub">or click to browse</p>
+            <p class="claim-dropzone-hint">Supported: JPG, PNG (max 5MB)</p>
+          </div>
+          <div class="claim-preview" id="bookingPreview" style="display:none;">
+            <img id="bookingPreviewImg" src="" alt="Preview" />
+            <button class="claim-preview-remove" id="bookingPreviewRemove" type="button">
+              <i class="fas fa-trash"></i> Remove
+            </button>
+          </div>
+        </div>
+
+        <div class="claim-whatsapp-section">
+          <p class="claim-whatsapp-title">Or send via WhatsApp</p>
+          <a href="https://wa.me/923211234567" target="_blank" rel="noopener" class="claim-whatsapp-btn">
+            <i class="fab fa-whatsapp"></i> Send to WhatsApp: 0321-1234567
+          </a>
+        </div>
+
+        <div class="claim-notice">
+          <i class="fas fa-info-circle"></i>
+          <span>If you close this page, your progress is saved. Come back anytime to upload.</span>
+        </div>
+
+        <div class="booking-modal-actions">
+          <button type="button" class="claim-btn-secondary" id="bookingBackBtn">
+            <i class="fas fa-arrow-left"></i> Back
+          </button>
+          <button type="button" class="claim-btn-primary" id="bookingConfirmBtn" disabled>
+            Confirm Booking
+          </button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="booking-modal-step" id="bookingSuccessState" style="display:none;">
+        <div class="claim-success-content">
+          <div class="claim-success-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h2>Screenshot Received!</h2>
+          <p>
+            Our team will verify your payment within <strong>30 minutes</strong>.
+            You'll receive a confirmation SMS with booking details shortly.
+          </p>
+          <p class="claim-success-closing">
+            <i class="fas fa-clock"></i> Closing in 5 seconds...
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= HELP BUTTON + CHAT POPUP ================= -->
+
+  <div class="help-chat-popup" id="helpChatPopup" style="display:none;">
+    <div class="help-chat-header">
+      <div class="help-chat-header-info">
+        <div class="help-chat-avatar">
+          <i class="fas fa-headset"></i>
+        </div>
+        <div>
+          <h4>Quick Response Team</h4>
+          <p><span class="help-chat-online-dot"></span> Online — Typically replies in minutes</p>
+        </div>
+      </div>
+      <button class="help-chat-close" id="helpChatClose" aria-label="Close chat">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="help-chat-body">
+      <div class="help-chat-message-bubble">
+        👋 Hi! How can we help you today? Type your message below and we'll get back to you on WhatsApp.
+      </div>
+
+      <div class="help-chat-input-area">
+        <textarea id="helpChatInput" rows="3" placeholder="Type your message..."></textarea>
+      </div>
+
+      <div class="help-chat-actions">
+        <button class="help-chat-send-btn" id="helpChatSendBtn">
+          <i class="fab fa-whatsapp"></i> Send on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <button class="help-fab-btn" id="helpFabBtn" aria-label="Contact support">
+    <i class="fab fa-whatsapp"></i>
+    <span class="help-fab-tooltip">Need Help?</span>
+  </button>
+
+  <!-- ================= TOAST ================= -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="script.js" defer></script>
+  <script src="bottom-nav.js" defer></script>
+  <script src="newsletter-popup.js" defer></script>
+  <script src="index.js" defer></script>
+
+</body>
+
+</html>

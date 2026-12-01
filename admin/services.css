@@ -1,0 +1,135 @@
+/* ============================================================
+   ADMIN/SERVICES.CSS — Services Management Styles
+   ============================================================ */
+
+.service-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card-small {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--border, #eee);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.3s ease;
+}
+
+.stat-card-small:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.stat-icon-small {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.stat-icon-small.pink { background: #fce4ed; color: var(--pink); }
+.stat-icon-small.blue { background: #e3f0ff; color: #0d6efd; }
+.stat-icon-small.gold { background: #fdf0e0; color: #f3b51b; }
+.stat-icon-small.green { background: #e6f7ed; color: #28a745; }
+
+.stat-card-small strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--dark, #18181b);
+}
+
+.stat-card-small span {
+  font-size: 12px;
+  color: var(--gray, #666);
+}
+
+.services-table .service-name {
+  font-weight: 600;
+}
+
+.services-table .service-category {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.service-category.hair { background: #fce4ed; color: var(--pink); }
+.service-category.makeup { background: #ede4f7; color: #7c3aed; }
+.service-category.nails { background: #fdf0e0; color: #e67e22; }
+.service-category.spa { background: #e6f7ed; color: #28a745; }
+.service-category.bridal { background: #fce4ed; color: #c52268; }
+
+.service-price {
+  font-weight: 600;
+  color: var(--dark, #18181b);
+}
+
+.popular-badge-sm {
+  display: inline-block;
+  background: #f3b51b;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 50px;
+}
+
+.popular-badge-sm.inactive {
+  background: #f1f1f1;
+  color: #999;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--dark, #18181b);
+}
+
+.toggle-label input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--pink, #d92d78);
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .service-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .service-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-card-small {
+    padding: 12px 14px;
+  }
+
+  .stat-card-small strong {
+    font-size: 16px;
+  }
+
+  .stat-icon-small {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+}

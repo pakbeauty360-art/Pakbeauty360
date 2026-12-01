@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports & Analytics — Admin | PakBeauty360</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="index.css" />
+  <link rel="stylesheet" href="users.css" />
+  <link rel="stylesheet" href="reports.css" />
+</head>
+<body>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark">PB</span>
+      <div><strong>PakBeauty<span>360</span></strong><small>Admin Panel</small></div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html"><i class="fas fa-chart-pie"></i><span>Overview</span></a>
+      <a href="users.html"><i class="fas fa-users"></i><span>Users</span><span class="badge">156</span></a>
+      <a href="salons.html"><i class="fas fa-store"></i><span>Salons</span><span class="badge">24</span></a>
+      <a href="bookings.html"><i class="fas fa-calendar-check"></i><span>Bookings</span><span class="badge">12</span></a>
+      <a href="services.html"><i class="fas fa-scissors"></i><span>Services</span></a>
+      <a href="offers.html"><i class="fas fa-tags"></i><span>Offers</span></a>
+      <a href="blog.html"><i class="fas fa-pen-fancy"></i><span>Blog</span></a>
+      <a href="reports.html" class="active"><i class="fas fa-chart-line"></i><span>Reports</span></a>
+      <a href="settings.html"><i class="fas fa-cog"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="login.html"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="admin-main">
+    <header class="admin-header">
+      <div class="header-left">
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <h1>Reports &amp; Analytics</h1>
+      </div>
+      <div class="header-right">
+        <div class="header-search">
+          <input type="text" placeholder="Search reports..." />
+          <button><i class="fas fa-search"></i></button>
+        </div>
+        <div class="header-notifications"><i class="fas fa-bell"></i><span class="notif-badge">3</span></div>
+        <div class="header-admin">
+          <img src="https://i.pravatar.cc/100?img=11" alt="Admin" />
+          <span>Admin</span><i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== DATE RANGE FILTER ===== -->
+    <section class="filter-section">
+      <div class="filter-row">
+        <div class="filter-group">
+          <label for="reportDateRange"><i class="fas fa-calendar-alt"></i> Date Range</label>
+          <select id="reportDateRange">
+            <option value="today">Today</option>
+            <option value="week">This Week</option>
+            <option value="month" selected>This Month</option>
+            <option value="quarter">This Quarter</option>
+            <option value="year">This Year</option>
+            <option value="all">All Time</option>
+          </select>
+        </div>
+        <button class="filter-btn" id="applyReportFilters"><i class="fas fa-refresh"></i> Update Reports</button>
+        <button class="filter-btn reset-btn" id="exportReportBtn"><i class="fas fa-download"></i> Export Report</button>
+      </div>
+    </section>
+
+    <!-- ===== REPORT STATS ===== -->
+    <section class="report-stats">
+      <div class="stat-card-large">
+        <div class="stat-icon-large pink"><i class="fas fa-users"></i></div>
+        <div><strong id="reportTotalUsers">0</strong><span>Total Users</span></div>
+        <div class="stat-change positive"><i class="fas fa-arrow-up"></i> 12%</div>
+      </div>
+      <div class="stat-card-large">
+        <div class="stat-icon-large blue"><i class="fas fa-store"></i></div>
+        <div><strong id="reportTotalSalons">0</strong><span>Total Salons</span></div>
+        <div class="stat-change positive"><i class="fas fa-arrow-up"></i> 8%</div>
+      </div>
+      <div class="stat-card-large">
+        <div class="stat-icon-large gold"><i class="fas fa-calendar-check"></i></div>
+        <div><strong id="reportTotalBookings">0</strong><span>Total Bookings</span></div>
+        <div class="stat-change positive"><i class="fas fa-arrow-up"></i> 23%</div>
+      </div>
+      <div class="stat-card-large">
+        <div class="stat-icon-large green"><i class="fas fa-rupee-sign"></i></div>
+        <div><strong id="reportTotalRevenue">₹0</strong><span>Total Revenue</span></div>
+        <div class="stat-change positive"><i class="fas fa-arrow-up"></i> 18%</div>
+      </div>
+    </section>
+
+    <!-- ===== CHARTS / GRAPHS ===== -->
+    <div class="report-grid">
+      <div class="report-card">
+        <h3><i class="fas fa-chart-bar"></i> Bookings Overview</h3>
+        <div class="chart-placeholder">
+          <div class="bar-chart">
+            <div class="bar-item"><div class="bar" style="height:40%;"><span>Mon</span></div></div>
+            <div class="bar-item"><div class="bar" style="height:60%;"><span>Tue</span></div></div>
+            <div class="bar-item"><div class="bar" style="height:80%;"><span>Wed</span></div></div>
+            <div class="bar-item"><div class="bar" style="height:55%;"><span>Thu</span></div></div>
+            <div class="bar-item"><div class="bar" style="height:90%;"><span>Fri</span></div></div>
+            <div class="bar-item"><div class="bar" style="height:70%;"><span>Sat</span></div></div>
+            <div class="bar-item"><div class="bar" style="height:30%;"><span>Sun</span></div></div>
+          </div>
+          <p class="chart-label">Weekly Booking Trends</p>
+        </div>
+      </div>
+
+      <div class="report-card">
+        <h3><i class="fas fa-pie-chart"></i> Popular Services</h3>
+        <div class="chart-placeholder">
+          <div class="pie-list">
+            <div class="pie-item"><span class="pie-color" style="background:#d92d78;"></span> Bridal Makeup <span class="pie-value">28%</span></div>
+            <div class="pie-item"><span class="pie-color" style="background:#0d6efd;"></span> Hair Color <span class="pie-value">22%</span></div>
+            <div class="pie-item"><span class="pie-color" style="background:#f3b51b;"></span> Facial <span class="pie-value">18%</span></div>
+            <div class="pie-item"><span class="pie-color" style="background:#28a745;"></span> Manicure <span class="pie-value">15%</span></div>
+            <div class="pie-item"><span class="pie-color" style="background:#7c3aed;"></span> Others <span class="pie-value">17%</span></div>
+          </div>
+          <p class="chart-label">Service Distribution</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TOP PERFORMING SALONS ===== -->
+    <section class="table-section">
+      <div class="section-header"><h2>🏆 Top Performing Salons</h2></div>
+      <div class="table-wrapper">
+        <table class="users-table">
+          <thead>
+            <tr><th>#</th><th>Salon</th><th>Bookings</th><th>Revenue</th><th>Rating</th><th>Growth</th></tr>
+          </thead>
+          <tbody id="topSalonsBody">
+            <tr>
+              <td>1</td>
+              <td><strong>Envy Salon &amp; Spa</strong></td>
+              <td>45</td>
+              <td>₹4,50,000</td>
+              <td>4.8 ⭐</td>
+              <td><span class="stat-change positive"><i class="fas fa-arrow-up"></i> 15%</span></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>Nabila's Salon</strong></td>
+              <td>38</td>
+              <td>₹3,80,000</td>
+              <td>4.6 ⭐</td>
+              <td><span class="stat-change positive"><i class="fas fa-arrow-up"></i> 12%</span></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>Sabs The Salon</strong></td>
+              <td>28</td>
+              <td>₹2,80,000</td>
+              <td>4.7 ⭐</td>
+              <td><span class="stat-change positive"><i class="fas fa-arrow-up"></i> 8%</span></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><strong>Radiance Salon</strong></td>
+              <td>32</td>
+              <td>₹3,20,000</td>
+              <td>4.4 ⭐</td>
+              <td><span class="stat-change positive"><i class="fas fa-arrow-up"></i> 20%</span></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><strong>Aura Salon &amp; Spa</strong></td>
+              <td>41</td>
+              <td>₹4,10,000</td>
+              <td>4.6 ⭐</td>
+              <td><span class="stat-change positive"><i class="fas fa-arrow-up"></i> 10%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="index.js"></script>
+  <script src="reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — PakBeauty360</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- ===== FONTS ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- ===== FONT AWESOME ===== -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <!-- ===== STYLES ===== -->
+  <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark">PB</span>
+      <div>
+        <strong>PakBeauty<span>360</span></strong>
+        <small>Admin Panel</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+  <a href="index.html"><i class="fas fa-chart-pie"></i><span>Overview</span></a>
+  <a href="users.html"><i class="fas fa-users"></i><span>Users</span><span class="badge">156</span></a>
+  <a href="salons.html"><i class="fas fa-store"></i><span>Salons</span><span class="badge">24</span></a>
+  <a href="bookings.html"><i class="fas fa-calendar-check"></i><span>Bookings</span><span class="badge">12</span></a>
+  <a href="services.html"><i class="fas fa-scissors"></i><span>Services</span></a>
+  <a href="offers.html"><i class="fas fa-tags"></i><span>Offers</span></a>
+  <a href="blog.html"><i class="fas fa-pen-fancy"></i><span>Blog</span></a>
+  <a href="reports.html"><i class="fas fa-chart-line"></i><span>Reports</span></a>
+  <a href="settings.html"><i class="fas fa-cog"></i><span>Settings</span></a>
+</nav>
+
+    <div class="sidebar-footer">
+      <a href="login.html">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="admin-main">
+
+    <!-- ===== TOP HEADER ===== -->
+    <header class="admin-header">
+      <div class="header-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h1>Dashboard</h1>
+      </div>
+      <div class="header-right">
+        <div class="header-search">
+          <input type="text" placeholder="Search..." />
+          <button><i class="fas fa-search"></i></button>
+        </div>
+        <div class="header-notifications">
+          <i class="fas fa-bell"></i>
+          <span class="notif-badge">3</span>
+        </div>
+        <div class="header-admin">
+          <img src="https://i.pravatar.cc/100?img=11" alt="Admin" />
+          <span>Admin</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== STATS CARDS ===== -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon pink">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">156</span>
+          <span class="stat-label">Total Users</span>
+        </div>
+        <div class="stat-change positive">
+          <i class="fas fa-arrow-up"></i> 12%
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green">
+          <i class="fas fa-store"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">48</span>
+          <span class="stat-label">Total Salons</span>
+        </div>
+        <div class="stat-change positive">
+          <i class="fas fa-arrow-up"></i> 8%
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon gold">
+          <i class="fas fa-calendar-check"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">342</span>
+          <span class="stat-label">Total Bookings</span>
+        </div>
+        <div class="stat-change positive">
+          <i class="fas fa-arrow-up"></i> 23%
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon purple">
+          <i class="fas fa-rupee-sign"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">₹12,45,800</span>
+          <span class="stat-label">Total Revenue</span>
+        </div>
+        <div class="stat-change positive">
+          <i class="fas fa-arrow-up"></i> 18%
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon blue">
+          <i class="fas fa-store"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">6</span>
+          <span class="stat-label">Pending Salons</span>
+        </div>
+        <div class="stat-change negative">
+          <i class="fas fa-clock"></i> Awaiting
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon orange">
+          <i class="fas fa-star"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">4.7</span>
+          <span class="stat-label">Avg Platform Rating</span>
+        </div>
+        <div class="stat-change positive">
+          <i class="fas fa-arrow-up"></i> 0.2
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RECENT ACTIVITY ===== -->
+    <section class="admin-section">
+      <div class="section-header">
+        <h2>Recent Activity</h2>
+        <a href="#">View All</a>
+      </div>
+
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="activity-icon pink">
+            <i class="fas fa-user-plus"></i>
+          </div>
+          <div class="activity-content">
+            <strong>New user registered</strong>
+            <p>Ayesha Khan created a customer account</p>
+          </div>
+          <span class="activity-time">2 min ago</span>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-icon green">
+            <i class="fas fa-store"></i>
+          </div>
+          <div class="activity-content">
+            <strong>New salon registered</strong>
+            <p>Glamour Studio requested approval</p>
+          </div>
+          <span class="activity-time">15 min ago</span>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-icon gold">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <div class="activity-content">
+            <strong>New booking made</strong>
+            <p>Sana Tariq booked Bridal Makeup at Envy Salon</p>
+          </div>
+          <span class="activity-time">1 hour ago</span>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-icon purple">
+            <i class="fas fa-star"></i>
+          </div>
+          <div class="activity-content">
+            <strong>New review posted</strong>
+            <p>5-star review for Nabila's Salon</p>
+          </div>
+          <span class="activity-time">2 hours ago</span>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-icon blue">
+            <i class="fas fa-edit"></i>
+          </div>
+          <div class="activity-content">
+            <strong>Salon profile updated</strong>
+            <p>Envy Salon & Spa updated their services</p>
+          </div>
+          <span class="activity-time">3 hours ago</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== QUICK ACTIONS ===== -->
+    <section class="admin-section quick-actions">
+      <div class="section-header">
+        <h2>Quick Actions</h2>
+      </div>
+
+      <div class="quick-actions-grid">
+        <a href="users.html" class="quick-action">
+          <i class="fas fa-user-plus"></i>
+          <span>Add User</span>
+        </a>
+        <a href="salons.html" class="quick-action">
+          <i class="fas fa-store"></i>
+          <span>Add Salon</span>
+        </a>
+        <a href="#" class="quick-action">
+          <i class="fas fa-scissors"></i>
+          <span>Add Service</span>
+        </a>
+        <a href="#" class="quick-action">
+          <i class="fas fa-tags"></i>
+          <span>Create Offer</span>
+        </a>
+        <a href="#" class="quick-action">
+          <i class="fas fa-pen-fancy"></i>
+          <span>Write Blog</span>
+        </a>
+        <a href="#" class="quick-action">
+          <i class="fas fa-cog"></i>
+          <span>Settings</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="index.js"></script>
+
+</body>
+</html>

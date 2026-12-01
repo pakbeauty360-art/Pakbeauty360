@@ -1,0 +1,160 @@
+/* ============================================================
+   ADMIN/SETTINGS.CSS — Settings Styles
+   ============================================================ */
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.settings-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid var(--border, #eee);
+  padding: 24px 28px;
+}
+
+.settings-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.settings-card h3 i {
+  color: var(--pink, #d92d78);
+}
+
+.settings-card .form-group {
+  margin-bottom: 14px;
+}
+
+.settings-card .form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 3px;
+  color: var(--dark, #18181b);
+}
+
+.settings-card .form-group input {
+  width: 100%;
+  padding: 9px 14px;
+  border: 1.5px solid var(--border, #eee);
+  border-radius: 8px;
+  font-size: 13px;
+  transition: border-color 0.3s ease;
+}
+
+.settings-card .form-group input:focus {
+  outline: none;
+  border-color: var(--pink, #d92d78);
+}
+
+.settings-card .primary-btn {
+  margin-top: 6px;
+  padding: 9px 24px;
+  background: var(--pink, #d92d78);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.settings-card .primary-btn:hover {
+  background: #c52268;
+}
+
+.toggle-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--dark, #18181b);
+}
+
+.toggle-label input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--pink, #d92d78);
+  cursor: pointer;
+}
+
+/* Danger Zone */
+.settings-card.danger {
+  border-color: #f5c6cb;
+  background: #fef2f4;
+}
+
+.settings-card.danger h3 {
+  color: #dc3545;
+}
+
+.settings-card.danger h3 i {
+  color: #dc3545;
+}
+
+.settings-card.danger p {
+  font-size: 13px;
+  color: var(--gray, #666);
+  margin-bottom: 16px;
+}
+
+.danger-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.danger-btn {
+  padding: 9px 20px;
+  background: #dc3545;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.danger-btn:hover {
+  background: #c82333;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1024px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .settings-card {
+    padding: 18px 16px;
+  }
+
+  .danger-actions {
+    flex-direction: column;
+  }
+
+  .danger-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

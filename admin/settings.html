@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Admin | PakBeauty360</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="index.css" />
+  <link rel="stylesheet" href="users.css" />
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark">PB</span>
+      <div><strong>PakBeauty<span>360</span></strong><small>Admin Panel</small></div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html"><i class="fas fa-chart-pie"></i><span>Overview</span></a>
+      <a href="users.html"><i class="fas fa-users"></i><span>Users</span><span class="badge">156</span></a>
+      <a href="salons.html"><i class="fas fa-store"></i><span>Salons</span><span class="badge">24</span></a>
+      <a href="bookings.html"><i class="fas fa-calendar-check"></i><span>Bookings</span><span class="badge">12</span></a>
+      <a href="services.html"><i class="fas fa-scissors"></i><span>Services</span></a>
+      <a href="offers.html"><i class="fas fa-tags"></i><span>Offers</span></a>
+      <a href="blog.html"><i class="fas fa-pen-fancy"></i><span>Blog</span></a>
+      <a href="reports.html"><i class="fas fa-chart-line"></i><span>Reports</span></a>
+      <a href="settings.html" class="active"><i class="fas fa-cog"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="login.html"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="admin-main">
+    <header class="admin-header">
+      <div class="header-left">
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <h1>Settings</h1>
+      </div>
+      <div class="header-right">
+        <div class="header-notifications"><i class="fas fa-bell"></i><span class="notif-badge">3</span></div>
+        <div class="header-admin">
+          <img src="https://i.pravatar.cc/100?img=11" alt="Admin" />
+          <span>Admin</span><i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== SETTINGS GRID ===== -->
+    <div class="settings-grid">
+
+      <!-- General Settings -->
+      <div class="settings-card">
+        <h3><i class="fas fa-globe"></i> General Settings</h3>
+        <form id="generalSettingsForm">
+          <div class="form-group">
+            <label for="siteName">Site Name</label>
+            <input type="text" id="siteName" value="PakBeauty360" />
+          </div>
+          <div class="form-group">
+            <label for="siteTagline">Tagline</label>
+            <input type="text" id="siteTagline" value="Beauty. Discover. Book." />
+          </div>
+          <div class="form-group">
+            <label for="siteEmail">Support Email</label>
+            <input type="email" id="siteEmail" value="info@pakbeauty360.com" />
+          </div>
+          <button type="submit" class="primary-btn">Save Changes</button>
+        </form>
+      </div>
+
+      <!-- Platform Fees -->
+      <div class="settings-card">
+        <h3><i class="fas fa-percent"></i> Platform Fees</h3>
+        <form id="feesSettingsForm">
+          <div class="form-group">
+            <label for="bookingFee">Booking Fee (%)</label>
+            <input type="number" id="bookingFee" value="5" />
+          </div>
+          <div class="form-group">
+            <label for="commissionFee">Commission Fee (%)</label>
+            <input type="number" id="commissionFee" value="10" />
+          </div>
+          <div class="form-group">
+            <label for="minPayout">Minimum Payout (Rs.)</label>
+            <input type="number" id="minPayout" value="1000" />
+          </div>
+          <button type="submit" class="primary-btn">Save Changes</button>
+        </form>
+      </div>
+
+      <!-- Notification Settings -->
+      <div class="settings-card">
+        <h3><i class="fas fa-bell"></i> Notification Settings</h3>
+        <div class="toggle-group">
+          <label class="toggle-label">
+            <input type="checkbox" checked />
+            <span>New User Registration Alerts</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" checked />
+            <span>New Salon Registration Alerts</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" checked />
+            <span>New Booking Alerts</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" />
+            <span>Weekly Report Emails</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" />
+            <span>System Error Alerts</span>
+          </label>
+        </div>
+        <button class="primary-btn" onclick="if(window.showToast) window.showToast('Notification settings updated ✅')">Save Changes</button>
+      </div>
+
+      <!-- Danger Zone -->
+      <div class="settings-card danger">
+        <h3><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+        <p>Permanently delete all platform data. This action cannot be undone.</p>
+        <div class="danger-actions">
+          <button class="danger-btn" id="clearDataBtn">Clear All Data</button>
+          <button class="danger-btn" id="deletePlatformBtn">Delete Platform</button>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="index.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

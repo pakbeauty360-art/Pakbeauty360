@@ -1,0 +1,170 @@
+/* ============================================================
+   ADMIN/SALONS.CSS — Salon Management Additional Styles
+   ============================================================ */
+
+/* ===== PENDING ALERT ===== */
+.pending-alert {
+  background: #fdf0e0;
+  border: 1px solid #f3b51b;
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #856404;
+}
+
+.pending-alert i {
+  font-size: 20px;
+  color: #f3b51b;
+}
+
+.pending-alert span {
+  flex: 1;
+  font-size: 14px;
+}
+
+.pending-alert span a {
+  color: var(--pink, #d92d78);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pending-alert span a:hover {
+  text-decoration: underline;
+}
+
+.pending-alert .close-alert {
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  color: #856404;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.pending-alert .close-alert:hover {
+  color: #5a3e02;
+}
+
+/* ===== SALONS TABLE ===== */
+.salons-table .salon-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.salons-table .salon-cell .salon-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--light-pink, #fff2f7);
+  color: var(--pink, #d92d78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.salons-table .salon-cell .salon-name {
+  font-weight: 600;
+}
+
+.salons-table .salon-cell .salon-location {
+  font-size: 11px;
+  color: var(--gray, #666);
+}
+
+/* Status Badge for Salons */
+.status-badge.approved {
+  background: #e6f7ed;
+  color: #28a745;
+}
+
+.status-badge.pending {
+  background: #fdf0e0;
+  color: #f3b51b;
+}
+
+.status-badge.rejected {
+  background: #fde8ef;
+  color: #dc3545;
+}
+
+.status-badge.suspended {
+  background: #f1f1f1;
+  color: #6c757d;
+}
+
+/* Service count badge */
+.service-count {
+  display: inline-block;
+  background: var(--light-pink, #fff2f7);
+  color: var(--pink, #d92d78);
+  padding: 2px 10px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Action Buttons */
+.action-btns .approve-btn {
+  background: #e6f7ed;
+  color: #28a745;
+}
+
+.action-btns .approve-btn:hover {
+  background: #c3e6d4;
+}
+
+.action-btns .reject-btn {
+  background: #fde8ef;
+  color: #dc3545;
+}
+
+.action-btns .reject-btn:hover {
+  background: #fcc9d5;
+}
+
+.action-btns .view-btn {
+  background: #e3f0ff;
+  color: #0d6efd;
+}
+
+.action-btns .view-btn:hover {
+  background: #cfe2ff;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 992px) {
+  .pending-alert {
+    flex-wrap: wrap;
+  }
+
+  .pending-alert .close-alert {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .salons-table .salon-cell .salon-location {
+    display: none;
+  }
+
+  .salons-table .salon-cell .salon-logo {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .pending-alert {
+    font-size: 13px;
+    padding: 12px 16px;
+  }
+}
